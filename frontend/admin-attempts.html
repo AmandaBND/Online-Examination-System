@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Attempts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6a7cff, #7b4ca0);
+  color: #333;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: linear-gradient(90deg, #6a7cff, #7b4ca0);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.navbar nav a {
+  color: white;
+  margin-left: 22px;
+  text-decoration: none;
+  font-size: 14px;
+  padding-bottom: 4px;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  border-bottom: 2px solid #fff;
+}
+
+.logout {
+  border: 1px solid white;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+/* ===== MAIN ===== */
+.container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.card h2 {
+  margin-bottom: 20px;
+}
+
+/* ===== TABLE ===== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 14px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.table th {
+  background: #f4f6ff;
+}
+
+.table tr:hover {
+  background: #f1f3ff;
+}
+
+.score {
+  font-weight: bold;
+}
+
+.score.low { color: #e74c3c; }
+.score.mid { color: #f39c12; }
+.score.high { color: #27ae60; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar nav {
+    margin-top: 10px;
+  }
+
+  .navbar nav a {
+    margin-left: 0;
+    margin-right: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔷 NAVBAR -->
+<header class="navbar">
+  <div class="logo">📘 Online Examination System</div>
+  <nav>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-exam-manager.html">Exam Manager</a>
+    <a href="admin-attempts.html" class="active">Attempts</a>
+    <a href="login.html" class="logout">Logout</a>
+  </nav>
+</header>
+
+<!-- 🔷 CONTENT -->
+<main class="container">
+  <div class="card">
+    <h2>User Attempts</h2>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Exam</th>
+          <th>Score</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="attemptsTable">
+        <tr>
+          <td colspan="4" style="text-align:center;">Loading...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+fetch("http://localhost:5000/api/attempts")
+  .then(res => res.json())
+  .then(data => {
+    const table = document.getElementById("attemptsTable");
+    table.innerHTML = "";
+
+    if (!data.length) {
+      table.innerHTML = `<tr><td colspan="4" style="text-align:center;">No attempts found</td></tr>`;
+      return;
+    }
+
+    data.forEach(a => {
+      let scoreClass = "low";
+      if (a.score >= 2) scoreClass = "high";
+      else if (a.score === 1) scoreClass = "mid";
+
+      table.innerHTML += `
+        <tr>
+          <td>${a.user_name || "Guest"}</td>
+          <td>${a.exam_name}</td>
+          <td class="score ${scoreClass}">${a.score}</td>
+          <td>${new Date(a.submitted_at).toLocaleString()}</td>
+        </tr>
+      `;
+    });
+  })
+  .catch(() => {
+    document.getElementById("attemptsTable").innerHTML =
+      `<tr><td colspan="4">Failed to load data</td></tr>`;
+  });
+</script>
+
+</body>
+</html>

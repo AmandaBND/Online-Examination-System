@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exam Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  min-height:100vh;
+}
+.card{
+  border-radius:14px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+.modal-content{
+  border-radius:14px;
+}
+.correct { color: #198754; font-weight: bold; }
+.wrong { color: #dc3545; }
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+
+<div class="container mt-5">
+  <div class="card p-4">
+    <h4 class="fw-bold mb-3">Exam Manager</h4>
+
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Duration</th>
+          <th>Questions</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="examTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- VIEW QUESTIONS MODAL -->
+<div class="modal fade" id="questionModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content p-3">
+      <h5 class="fw-bold mb-3">Exam Questions</h5>
+      <div id="questionList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT EXAM MODAL -->
+<div class="modal fade" id="editModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+  <h5 class="fw-bold mb-2">Update Exam</h5>
+
+  <p class="text-muted small mb-3">
+    ⚠️ Questions are locked after exam creation.
+    Only title and duration can be updated.
+  </p>
+
+  <input type="hidden" id="editExamId">
+
+  <label class="form-label">Exam Title</label>
+  <input id="editTitle" class="form-control mb-3">
+
+  <label class="form-label">Duration (minutes)</label>
+  <input id="editDuration" type="number" class="form-control mb-3">
+
+  <button class="btn btn-success w-100" onclick="updateExam()">
+    Update Exam
+  </button>
+</div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+if (localStorage.getItem("role") !== "admin") {
+  alert("Admin only");
+  location.href = "login.html";
+}
+
+// LOAD EXAMS
+fetch("http://localhost:5000/api/exams/manager")
+  .then(res => res.json())
+  .then(data => {
+    examTable.innerHTML = data.map(e => `
+      <tr>
+        <td>${e.exam_name}</td>
+        <td>${e.duration} min</td>
+        <td>${e.question_count}</td>
+        <td>
+          <button class="btn btn-sm btn-primary"
+            onclick="viewQuestions(${e.exam_id})">View</button>
+
+          <button class="btn btn-sm btn-warning"
+            onclick="openEdit(${e.exam_id},'${e.exam_name}',${e.duration})">
+            Edit
+          </button>
+
+          <button class="btn btn-sm btn-danger"
+            onclick="deleteExam(${e.exam_id})">Delete</button>
+        </td>
+      </tr>
+    `).join("");
+  });
+
+// VIEW QUESTIONS
+function viewQuestions(examId) {
+  fetch(`http://localhost:5000/api/questions/${examId}`)
+    .then(res => res.json())
+    .then(data => {
+      questionList.innerHTML = data.map((q,i) => `
+        <div class="mb-3">
+          <p><strong>${i+1}. ${q.question}</strong></p>
+          <p>A. ${q.option_a}</p>
+          <p>B. ${q.option_b}</p>
+          <p>C. ${q.option_c}</p>
+          <p>D. ${q.option_d}</p>
+          <p class="correct">Correct Answer: ${q.correct_option}</p>
+          <p><em>${q.explanation}</em></p>
+          <hr>
+        </div>
+      `).join("");
+
+      new bootstrap.Modal(questionModal).show();
+    });
+}
+
+// DELETE EXAM
+function deleteExam(id) {
+  if (!confirm("Delete this exam?")) return;
+
+  fetch(`http://localhost:5000/api/exams/${id}`, { method: "DELETE" })
+    .then(() => location.reload());
+}
+
+// EDIT EXAM
+function openEdit(id,title,duration) {
+  editExamId.value = id;
+  editTitle.value = title;
+  editDuration.value = duration;
+  new bootstrap.Modal(editModal).show();
+}
+
+function updateExam() {
+  fetch(`http://localhost:5000/api/exams/${editExamId.value}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      exam_name: editTitle.value,
+      duration: editDuration.value
+    })
+  })
+  .then(() => location.reload());
+}
+</script>
+
+</body>
+</html>

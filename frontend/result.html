@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exam Result</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    .result-container {
+      background: #fff;
+      color: #000;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .question-box {
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .correct {
+      color: #198754;
+      font-weight: bold;
+    }
+
+    .wrong {
+      color: #dc3545;
+      font-weight: bold;
+    }
+
+    .not-answered {
+      color: #fd7e14;
+      font-weight: bold;
+    }
+
+    .timeout {
+      color: #dc3545;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR PLACEHOLDER -->
+<div id="navbar"></div>
+
+<!-- HEADER -->
+<nav class="navbar navbar-dark bg-transparent">
+  <div class="container">
+    <span class="navbar-brand fw-bold fs-4">
+      📝 Online Examination System
+    </span>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="container mt-5">
+  <div class="result-container">
+
+    <h3 class="fw-bold mb-3">Exam Result</h3>
+
+    <!-- TIMEOUT MESSAGE -->
+    <div id="timeoutMsg"></div>
+
+    <!-- QUESTIONS -->
+    <div id="resultContainer"></div>
+
+    <div class="text-end mt-4">
+      <a href="index.html" class="btn btn-primary px-4">
+        Back to Home
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ===============================
+   LOAD NAVBAR
+================================ */
+fetch("components/navbar.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("navbar").innerHTML = data;
+  });
+
+/* ===============================
+   SHOW TIMEOUT MESSAGE
+================================ */
+if (localStorage.getItem("timeout") === "true") {
+  document.getElementById("timeoutMsg").innerHTML =
+    "<div class='timeout'>⛔ Exam auto-submitted due to timeout</div>";
+}
+
+/* ===============================
+   LOAD RESULT
+================================ */
+const attemptId = localStorage.getItem("attemptId");
+
+fetch(`http://localhost:5000/api/attempts/result/${attemptId}`)
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("resultContainer");
+    container.innerHTML = "";
+
+    data.forEach((q, index) => {
+      let yourAnswerHTML = "";
+
+      if (!q.selected_option) {
+        yourAnswerHTML = `<p class="not-answered">⚠ Not Answered</p>`;
+      } else if (q.is_correct) {
+        yourAnswerHTML = `<p class="correct">✔ Your Answer: ${q.selected_option}</p>`;
+      } else {
+        yourAnswerHTML = `<p class="wrong">✖ Your Answer: ${q.selected_option}</p>`;
+      }
+
+      container.innerHTML += `
+        <div class="question-box">
+          <h6>${index + 1}. ${q.question}</h6>
+
+          <p>A. ${q.option_a}</p>
+          <p>B. ${q.option_b}</p>
+          <p>C. ${q.option_c}</p>
+          <p>D. ${q.option_d}</p>
+
+          ${yourAnswerHTML}
+
+          <p class="correct">✔ Correct Answer: ${q.correct_option}</p>
+
+          <p><em>${q.explanation}</em></p>
+        </div>
+      `;
+    });
+  })
+  .catch(() => {
+    document.getElementById("resultContainer").innerHTML =
+      "<p class='text-danger'>Failed to load result</p>";
+  });
+
+/* ===============================
+   LOGOUT
+================================ */
+function logout() {
+  localStorage.clear();
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

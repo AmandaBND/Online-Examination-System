@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height:100vh;
+  color:#fff;
+}
+.card{
+  border-radius:14px;
+}
+.dashboard-card{
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+
+<div class="container mt-5">
+
+<h2 class="fw-bold mb-4">Admin Dashboard</h2>
+
+<!-- SUMMARY CARDS -->
+<div class="row g-4">
+  <div class="col-md-3">
+    <div class="card dashboard-card text-center p-3">
+      <h5>Total Exams</h5>
+      <h2 id="totalExams">0</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card dashboard-card text-center p-3">
+      <h5>Total Attempts</h5>
+      <h2 id="totalAttempts">0</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card dashboard-card text-center p-3">
+      <h5>Average Score</h5>
+      <h2 id="avgScore">0</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card dashboard-card text-center p-3">
+      <h5>Latest Exam</h5>
+      <p id="latestExam" class="fw-bold">-</p>
+    </div>
+  </div>
+</div>
+
+<!-- CHARTS -->
+<div class="row mt-5 g-4">
+  <div class="col-md-6">
+    <div class="card p-4 dashboard-card">
+      <h5 class="mb-3">Attempts per Exam</h5>
+      <canvas id="attemptChart"></canvas>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-4 dashboard-card">
+      <h5 class="mb-3">Score Distribution</h5>
+      <canvas id="scoreChart"></canvas>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// ADMIN PROTECTION
+if (localStorage.getItem("role") !== "admin") {
+  alert("Admin access only");
+  location.href = "login.html";
+}
+
+fetch("http://localhost:5000/api/admin/analytics")
+  .then(res => res.json())
+  .then(data => {
+
+    // SUMMARY
+    totalExams.innerText = data.summary.totalExams;
+    totalAttempts.innerText = data.summary.totalAttempts;
+    avgScore.innerText = data.summary.avgScore ?? 0;
+    latestExam.innerText = data.summary.latestExam ?? "-";
+
+    // ATTEMPTS PER EXAM
+    new Chart(attemptChart, {
+      type: 'bar',
+      data: {
+        labels: data.attemptsPerExam.map(e => "Exam " + e.exam_id),
+        datasets: [{
+          label: 'Attempts',
+          data: data.attemptsPerExam.map(e => e.attempts),
+          backgroundColor: '#667eea'
+        }]
+      }
+    });
+
+    // SCORE DISTRIBUTION
+    new Chart(scoreChart, {
+      type: 'pie',
+      data: {
+        labels: data.scoreDist.map(s => "Score " + s.score),
+        datasets: [{
+          data: data.scoreDist.map(s => s.count),
+          backgroundColor: ['#198754','#dc3545','#ffc107','#0d6efd']
+        }]
+      }
+    });
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>
