@@ -13,10 +13,21 @@
 
   <style>
     body {
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      min-height: 100vh;
-      color: #fff;
-    }
+    min-height: 100vh;
+    color: #fff;
+
+    background:
+      linear-gradient(
+        rgba(85, 90, 108, 0.8),
+        rgba(105, 93, 116, 0.2)
+      ),
+      url("assets/bg-exam.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
 
     .exam-container {
       background: #fff;
@@ -51,6 +62,19 @@
   font-size: 18px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.25);
 }
+/* Start Exam Modal Styling */
+.start-modal {
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.start-modal .modal-body {
+  padding: 30px 20px;
+}
+
+.start-modal p {
+  font-size: 16px;
+}
 
   </style>
 </head>
@@ -68,7 +92,7 @@
 <nav class="navbar navbar-dark bg-transparent">
   <div class="container">
     <span class="navbar-brand fw-bold fs-4">
-      📝 Online Examination System
+      
     </span>
   </div>
 </nav>
@@ -97,18 +121,26 @@
 <!-- START EXAM MODAL -->
 <div class="modal fade" id="startExamModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Start Exam</h5>
+    <div class="modal-content start-modal">
+
+      <div class="modal-body text-center">
+        <p class="fw-bold text-danger mb-4">
+          Are you sure you want to start?
+        </p>
+
+        <div class="d-flex justify-content-center gap-3">
+          <button class="btn btn-outline-secondary px-4"
+                  data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button class="btn btn-success px-4"
+                  onclick="startExam()">
+            Start Exam
+          </button>
+        </div>
       </div>
-      <div class="modal-body">
-        <p>Once started, the timer will begin and cannot be paused.</p>
-        <p class="text-danger fw-bold">Are you sure you want to start?</p>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-success" onclick="startExam()">Start Exam</button>
-      </div>
+
     </div>
   </div>
 </div>
