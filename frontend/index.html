@@ -1,50 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Online Examination System</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<title>Online Examination System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Roboto Font -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <style>
-    body {
-      min-height: 100vh;
-      background:
-        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
-        url("assets/bg-exam.png") center / cover no-repeat;
-      color: #fff;
-    }
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    .hero {
-      height: calc(100vh - 90px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-    }
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
 
-    .hero h1 {
-      font-size: 3.2rem;
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
+<style>
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #f4f8ff;
+}
 
-    .hero p {
-      font-size: 1.2rem;
-      max-width: 650px;
-      margin: 0 auto 30px;
-      opacity: 0.9;
-    }
+/* HERO */
+.hero {
+  position: relative;
+  background: url("assets/bg_online_exam.png") no-repeat right center;
+  background-size: cover;
+  background-color: #f4f8ff;
+  padding: 70px 60px;
+}
 
-    .hero .btn {
-      padding: 14px 36px;
-      font-size: 18px;
-      border-radius: 50px;
-    }
-  </style>
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(244, 248, 255, 0.97) 45%,
+    rgba(244, 248, 255, 0.8) 60%,
+    rgba(244, 248, 255, 0.4) 100%
+  );
+}
+
+/* HERO CONTENT */
+.hero-content {
+  position: relative;
+  max-width: 600px;
+}
+
+/* CATEGORY LIST */
+.list-group-item {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.list-group-item i {
+  font-size: 18px;
+}
+
+.list-group-item.active {
+  background-color: #0173BA;
+  border-color: #0173BA;
+  color: white;
+}
+
+/* FILTER BUTTONS */
+.filter-btn.active {
+  background: #0173BA;
+  color: white;
+}
+
+/* EXAM CARD */
+.exam-card {
+  border-radius: 14px;
+  transition: 0.2s;
+}
+
+.exam-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+/* FOOTER */
+.footer {
+  background: #f8f9fc;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer-link {
+  color: #555;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: #0173BA;
+  text-decoration: underline;
+}
+
+.footer-social {
+  color: #0173BA;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.footer-social:hover {
+  color: #052D72;
+}
+
+</style>
 </head>
 
 <body>
@@ -52,28 +116,235 @@
 <!-- NAVBAR -->
 <div id="navbar"></div>
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 <section class="hero">
-  <div>
-    <h1>Assess Smarter, Not Harder</h1>
-    <p>
-      Explore available examinations, review details, and test your knowledge
-      with our secure and intelligent online examination platform.
+  <div class="hero-content">
+
+    <h1 class="fw-bold mb-3">
+      Test Your Knowledge<br>
+      <span style="color:#0173BA">with Online Exams</span>
+    </h1>
+
+    <p class="text-muted fs-5 mb-4">
+      Practice and prepare with our categorized<br>
+      quiz exams to ace your exams!
     </p>
 
-    <a href="exams.html" class="btn btn-success">
-      View Available Exams
-    </a>
+    <button class="btn btn-warning fw-semibold px-4 py-2 mb-4"
+            onclick="scrollToExams()">
+      Browse Quiz Exams
+    </button>
+
+    <ul class="list-unstyled mt-3 text-muted">
+      <li class="mb-2">
+        <i class="bi bi-check-circle-fill text-primary me-2"></i>
+        Access hundreds of quizzes
+      </li>
+      <li class="mb-2">
+        <i class="bi bi-check-circle-fill text-primary me-2"></i>
+        Track your progress
+      </li>
+      <li>
+        <i class="bi bi-check-circle-fill text-primary me-2"></i>
+        Improve your scores
+      </li>
+    </ul>
+
   </div>
 </section>
 
+<!-- CONTENT -->
+<div class="container my-5" id="examSection">
+  <div class="row">
+
+    <!-- CATEGORIES -->
+    <div class="col-md-3">
+      <h6 class="fw-bold mb-3">Categories</h6>
+      <ul class="list-group" id="categoryList">
+        <li class="list-group-item active" data-category="">
+          <i class="bi bi-grid"></i> All Quizzes
+        </li>
+        <li class="list-group-item" data-category="Computer Science">
+          <i class="bi bi-laptop"></i> Computer Science
+        </li>
+        <li class="list-group-item" data-category="Business">
+          <i class="bi bi-briefcase"></i> Business
+        </li>
+        <li class="list-group-item" data-category="Humanities">
+          <i class="bi bi-book"></i> Humanities
+        </li>
+        <li class="list-group-item" data-category="Science">
+          <i class="bi bi-beaker"></i> Science
+        </li>
+        <li class="list-group-item" data-category="Social Science">
+          <i class="bi bi-people"></i> Social Science
+        </li>
+        <li class="list-group-item" data-category="Math">
+          <i class="bi bi-calculator"></i> Math
+        </li>
+      </ul>
+    </div>
+
+    <!-- EXAMS -->
+    <div class="col-md-9">
+
+      <!-- DIFFICULTY FILTER -->
+      <div class="mb-4">
+        <button class="btn btn-outline-primary me-2 filter-btn active"
+                data-difficulty="">
+          All
+        </button>
+        <button class="btn btn-outline-primary me-2 filter-btn"
+                data-difficulty="easy">
+          Easy
+        </button>
+        <button class="btn btn-outline-primary me-2 filter-btn"
+                data-difficulty="hard">
+          Hard
+        </button>
+        <button class="btn btn-outline-primary filter-btn"
+                data-difficulty="superhard">
+          Super Hard
+        </button>
+      </div>
+
+      <div class="row" id="examList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer"></div>
+
 <script>
-  fetch("components/navbar.html")
-    .then(res => res.text())
-    .then(data => {
-      document.getElementById("navbar").innerHTML = data;
-    });
+fetch("components/footer.html")
+  .then(res => res.text())
+  .then(data => document.getElementById("footer").innerHTML = data);
 </script>
+
+
+<!-- SCRIPT -->
+<script>
+const API = "http://localhost:5000/api/exams";
+let category = "";
+let difficulty = "";
+
+/* LOAD EXAMS */
+function loadExams() {
+  let url = API + "?";
+  if (category) url += `category=${encodeURIComponent(category)}&`;
+  if (difficulty) url += `difficulty=${difficulty}`;
+
+  fetch(url)
+    .then(res => res.json())
+    .then(exams => {
+      const list = document.getElementById("examList");
+      list.innerHTML = "";
+
+      if (!exams.length) {
+        list.innerHTML = `
+          <div class="col-12">
+            <div class="alert alert-light text-center">
+              No exams found for selected filters.
+            </div>
+          </div>`;
+        return;
+      }
+
+      exams.forEach(e => {
+        list.innerHTML += `
+          <div class="col-md-6 mb-4">
+            <div class="card exam-card p-3">
+              <h5 class="fw-bold">${e.exam_name}</h5>
+              <p class="text-muted small">
+                ${e.category} • ${e.difficulty}
+              </p>
+              <p class="mb-1">
+             📘 Questions: <strong>${e.question_count}</strong>
+              </p>
+              <p>
+                ⏱ Duration: ${e.duration} minutes
+              </p>
+              <button class="btn btn-primary w-100"
+                onclick="startExam(${e.exam_id}, ${e.duration})">
+                Start Exam
+              </button>
+            </div>
+          </div>`;
+      });
+    });
+}
+
+/* CATEGORY CLICK */
+document.querySelectorAll("#categoryList .list-group-item").forEach(item => {
+  item.addEventListener("click", () => {
+    document.querySelectorAll("#categoryList .list-group-item")
+      .forEach(i => i.classList.remove("active"));
+    item.classList.add("active");
+
+    category = item.dataset.category;
+    loadExams();
+  });
+});
+
+/* DIFFICULTY CLICK */
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn")
+      .forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    difficulty = btn.dataset.difficulty;
+    loadExams();
+  });
+});
+
+function startExam(id, duration) {
+  localStorage.setItem("examId", id);
+  localStorage.setItem("examTime", duration * 60);
+  window.location.href = "exam.html";
+}
+
+loadExams();
+</script>
+
+<!-- NAVBAR LOAD -->
+<script>
+fetch("components/navbar.html")
+  .then(res => res.text())
+  .then(html => {
+    document.getElementById("navbar").innerHTML = html;
+    applyNavbarAuth();
+  });
+
+function applyNavbarAuth() {
+  const role = localStorage.getItem("role");
+
+  const adminMenu = document.getElementById("adminMenu");
+  const loginLink = document.getElementById("loginLink");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  if (role === "admin") {
+    adminMenu?.classList.remove("d-none");
+    loginLink?.classList.add("d-none");
+    logoutBtn?.classList.remove("d-none");
+  }
+}
+function logout() {
+  localStorage.clear();
+  window.location.href = "index.html";
+}
+</script>
+
+
+<script>
+function scrollToExams() {
+  document.getElementById("examSection")
+    .scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

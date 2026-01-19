@@ -16,7 +16,7 @@ body {
       rgba(85, 90, 108, 0.8),
       rgba(105, 93, 116, 0.2)
     ),
-    url("assets/bg-exam.png");
+    url("assets/bg_online_exam.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -50,6 +50,33 @@ body {
 .score.low { color: #e74c3c; }
 .score.mid { color: #f39c12; }
 .score.high { color: #27ae60; }
+
+/* FOOTER */
+.footer {
+  background: #f8f9fc;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer-link {
+  color: #555;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: #0173BA;
+  text-decoration: underline;
+}
+
+.footer-social {
+  color: #0173BA;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.footer-social:hover {
+  color: #052D72;
+}
+
 </style>
 </head>
 
@@ -80,6 +107,14 @@ body {
     </table>
   </div>
 </main>
+<!-- FOOTER -->
+<div id="footer"></div>
+
+<script>
+fetch("components/footer.html")
+  .then(res => res.text())
+  .then(data => document.getElementById("footer").innerHTML = data);
+</script>
 
 <!-- LOAD ATTEMPTS -->
 <script>
