@@ -194,15 +194,10 @@ router.get("/manager", (req, res) => {
   db.query(
 
     `SELECT
-
         e.exam_id,
-
         e.exam_name,
-
         e.category,
-
         e.difficulty,
-
         e.duration,
 
         COUNT(q.question_id) AS question_count

@@ -213,7 +213,7 @@ function updateExam() {
   }).then(() => location.reload());
 }
 
-// DELETE
+
 function deleteExam(id) {
   if (!confirm("Delete this exam?")) return;
   fetch(`http://localhost:5000/api/exams/${id}`, { method:"DELETE" })

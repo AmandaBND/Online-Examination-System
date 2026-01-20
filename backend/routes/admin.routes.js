@@ -40,7 +40,6 @@ router.get("/analytics", (req, res) => {
               console.error("SCORE DIST ERROR:", err);
               return res.status(500).json(err);
             }
-
             res.json({
               summary: summary[0],
               attemptsPerExam,

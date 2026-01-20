@@ -168,7 +168,6 @@ fetch("http://localhost:5000/api/admin/analytics")
 });
 
 
-    // SCORE DISTRIBUTION
     
 const scoreLabels = data.scoreDist.map(s => `Score ${s.score}`);
 const scoreValues = data.scoreDist.map(s => s.count);
