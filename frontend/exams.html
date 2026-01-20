@@ -5,7 +5,7 @@
 <title>Online Examination System</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- Roboto Font -->
+
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
 <!-- Bootstrap -->
@@ -47,7 +47,7 @@ body {
   max-width: 600px;
 }
 
-/* CATEGORY LIST */
+
 .list-group-item {
   cursor: pointer;
   display: flex;
@@ -66,13 +66,13 @@ body {
   color: white;
 }
 
-/* FILTER BUTTONS */
+
 .filter-btn.active {
   background: #0173BA;
   color: white;
 }
 
-/* EXAM CARD */
+
 .exam-card {
   border-radius: 14px;
   transition: 0.2s;
@@ -177,6 +177,16 @@ body {
   </div>
 </div>
 
+<!-- SUPPORT CTA -->
+<div id="supportCTA"></div>
+<script>
+fetch("components/support-cta.html")
+  .then(res => res.text())
+  .then(html => {
+    document.getElementById("supportCTA").innerHTML = html;
+  });
+</script>
+
 <!-- FOOTER -->
 <div id="footer"></div>
 
@@ -193,7 +203,7 @@ const API = "http://localhost:5000/api/exams";
 let category = "";
 let difficulty = "";
 
-/* LOAD EXAMS */
+
 function loadExams() {
   let url = API + "?";
   if (category) url += `category=${encodeURIComponent(category)}&`;
@@ -239,7 +249,7 @@ function loadExams() {
     });
 }
 
-/* CATEGORY CLICK */
+
 document.querySelectorAll("#categoryList .list-group-item").forEach(item => {
   item.addEventListener("click", () => {
     document.querySelectorAll("#categoryList .list-group-item")
@@ -251,7 +261,7 @@ document.querySelectorAll("#categoryList .list-group-item").forEach(item => {
   });
 });
 
-/* DIFFICULTY CLICK */
+
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter-btn")

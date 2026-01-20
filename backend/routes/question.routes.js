@@ -23,7 +23,7 @@ router.post("/upload/:examId", upload.single("file"), async (req, res) => {
 
     console.log("📄 RAW TEXT:\n", result.value);
 
-    // 🔥 SPLIT BY QUESTION NUMBER (1., 2., 3., ...)
+    
     const questions = result.value
       .split(/\n\s*\d+\.\s*/)
       .filter(q => q.trim() !== "");
@@ -79,9 +79,9 @@ router.post("/upload/:examId", upload.single("file"), async (req, res) => {
         ],
         (err, result) => {
           if (err) {
-            console.error("❌ INSERT ERROR:", err.sqlMessage);
+            console.error(" INSERT ERROR:", err.sqlMessage);
           } else {
-            console.log("✅ INSERTED QUESTION ID:", result.insertId);
+            console.log(" INSERTED QUESTION ID:", result.insertId);
           }
         }
       );
@@ -90,12 +90,12 @@ router.post("/upload/:examId", upload.single("file"), async (req, res) => {
     res.json({ message: "Questions uploaded successfully" });
 
   } catch (err) {
-    console.error("❌ UPLOAD FAILED:", err);
+    console.error(" UPLOAD FAILED:", err);
     res.status(500).json({ error: "Server error" });
   }
 });
 
-// GET questions by examId
+
 router.get("/:examId", (req, res) => {
   const examId = req.params.examId;
 

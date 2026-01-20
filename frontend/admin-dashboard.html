@@ -5,6 +5,8 @@
 <title>Admin Dashboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
 <!-- Bootstrap -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -14,7 +16,7 @@
 <style>
 body {
       min-height: 100vh;
-      color: #fff;
+      color: #000000;
       background:
         linear-gradient(
           rgba(85, 90, 108, 0.8),
@@ -58,6 +60,9 @@ body {
 .footer-social:hover {
   color: #052D72;
 }
+.chart-wrapper {
+  height: 300px;
+}
 
 </style>
 </head>
@@ -68,7 +73,7 @@ body {
 
 <div class="container mt-5">
 
-<h2 class="fw-bold mb-4">Admin Dashboard</h2>
+<h2 class="fw-bold mb-4 text-center" style="color: #ffffff;">Admin Dashboard</h2>
 
 <!-- SUMMARY CARDS -->
 <div class="row g-4">
@@ -113,7 +118,9 @@ body {
   <div class="col-md-6">
     <div class="card p-4 dashboard-card">
       <h5 class="mb-3">Score Distribution</h5>
-      <canvas id="scoreChart"></canvas>
+      <div class="chart-wrapper">
+  <canvas id="scoreChart"></canvas>
+</div>
     </div>
   </div>
 </div>
@@ -140,24 +147,33 @@ fetch("http://localhost:5000/api/admin/analytics")
     latestExam.innerText = data.summary.latestExam ?? "-";
 
     // ATTEMPTS PER EXAM
-    new Chart(attemptChart, {
-      type: 'bar',
-      data: {
-        labels: data.attemptsPerExam.map(e => "Exam " + e.exam_id),
-        datasets: [{
-          label: 'Attempts',
-          data: data.attemptsPerExam.map(e => e.attempts),
-          backgroundColor: '#667eea'
-        }]
+   new Chart(attemptChart, {
+  type: 'bar',
+  data: {
+    labels: data.attemptsPerExam.map(e => e.exam_name),
+    datasets: [{
+      label: 'Attempts',
+      data: data.attemptsPerExam.map(e => e.attempts),
+      backgroundColor: '#667eea'
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        display: false
       }
-    });
+    }
+  }
+});
+
 
     // SCORE DISTRIBUTION
-    // SCORE DISTRIBUTION (FIXED)
+    
 const scoreLabels = data.scoreDist.map(s => `Score ${s.score}`);
 const scoreValues = data.scoreDist.map(s => s.count);
 
-// generate colors dynamically (no duplicates)
+// generate colors dynamically 
 const scoreColors = scoreLabels.map((_, i) => {
   const palette = [
     "#dc3545", // red
@@ -182,6 +198,7 @@ new Chart(scoreChart, {
   },
   options: {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         position: "top"
@@ -193,6 +210,16 @@ new Chart(scoreChart, {
   });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- SUPPORT CTA -->
+<div id="supportCTA"></div>
+<script>
+fetch("components/support-cta.html")
+  .then(res => res.text())
+  .then(html => {
+    document.getElementById("supportCTA").innerHTML = html;
+  });
+</script>
+
 <!-- FOOTER -->
 <div id="footer"></div>
 

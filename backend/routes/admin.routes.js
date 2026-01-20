@@ -1,9 +1,8 @@
 const express = require("express");
 const db = require("../config/db");
 
-const router = express.Router(); // ✅ THIS WAS MISSING
+const router = express.Router();
 
-// ADMIN ANALYTICS
 router.get("/analytics", (req, res) => {
   const sql = `
     SELECT
@@ -20,7 +19,14 @@ router.get("/analytics", (req, res) => {
     }
 
     db.query(
-      `SELECT exam_id, COUNT(*) AS attempts FROM attempts GROUP BY exam_id`,
+      `SELECT 
+        e.exam_id,
+        e.exam_name,
+        COUNT(a.attempt_id) AS attempts
+      FROM exams e
+      LEFT JOIN attempts a ON a.exam_id = e.exam_id
+      GROUP BY e.exam_id, e.exam_name
+      `,
       (err, attemptsPerExam) => {
         if (err) {
           console.error("ATTEMPTS ERROR:", err);

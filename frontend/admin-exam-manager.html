@@ -76,7 +76,7 @@ body {
   </div>
 </div>
 
-<!-- VIEW QUESTIONS MODAL (SCROLLABLE – SAME AS BEFORE) -->
+<!-- VIEW QUESTIONS MODAL-->
 <div class="modal fade" id="questionModal" tabindex="-1">
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
@@ -168,7 +168,7 @@ fetch("http://localhost:5000/api/exams/manager")
     `).join("");
   });
 
-// VIEW QUESTIONS (UNCHANGED LOGIC)
+// VIEW QUESTIONS
 function viewQuestions(examId) {
   fetch(`http://localhost:5000/api/questions/${examId}`)
     .then(res => res.json())
@@ -228,7 +228,7 @@ fetch("components/navbar.html")
   .then(data => {
     document.getElementById("navbar").innerHTML = data;
 
-    // 🔥 FIX ADMIN NAVBAR STATE
+    
     const role = localStorage.getItem("role");
 
     if (role === "admin") {

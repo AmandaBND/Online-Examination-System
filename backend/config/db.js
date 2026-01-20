@@ -3,7 +3,7 @@ const mysql = require("mysql2");
 const db = mysql.createConnection({
   host: "localhost",
   user: "root",
-  password: "root123",   // your real password
+  password: "root123", 
   database: "online_exam"
 });
 

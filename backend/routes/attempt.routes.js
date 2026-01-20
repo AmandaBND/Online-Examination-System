@@ -5,9 +5,9 @@ const router = express.Router();
 router.post("/submit", (req, res) => {
   const { exam_id, answers } = req.body;
   let score = 0;
-  let processed = 0; // ✅ tracks completed checks
+  let processed = 0; 
 
-  // 1️⃣ Create attempt first
+  
   db.query(
     "INSERT INTO attempts (exam_id, score) VALUES (?, 0)",
     [exam_id],
@@ -19,7 +19,6 @@ router.post("/submit", (req, res) => {
 
       const attemptId = result.insertId;
 
-      // 2️⃣ Evaluate answers
       answers.forEach(ans => {
         db.query(
           "SELECT correct_option FROM questions WHERE question_id = ?",
@@ -33,7 +32,7 @@ router.post("/submit", (req, res) => {
             const isCorrect = q[0].correct_option === ans.selected;
             if (isCorrect) score++;
 
-            // 3️⃣ Store answer
+            
             db.query(
               "INSERT INTO answers (attempt_id, question_id, selected_option, is_correct) VALUES (?,?,?,?)",
               [attemptId, ans.question_id, ans.selected, isCorrect]
@@ -41,13 +40,13 @@ router.post("/submit", (req, res) => {
 
             processed++;
 
-            // 4️⃣ AFTER all answers processed
+           
             if (processed === answers.length) {
               db.query(
                 "UPDATE attempts SET score = ? WHERE attempt_id = ?",
                 [score, attemptId],
                 () => {
-                  // ✅ NOW send response
+                  
                   res.json({ attempt_id: attemptId, score });
                 }
               );
@@ -110,7 +109,7 @@ router.get("/", (req, res) => {
 
   db.query(sql, (err, results) => {
     if (err) {
-      console.error("❌ ATTEMPTS FETCH ERROR:", err);
+      console.error(" ATTEMPTS FETCH ERROR:", err);
       return res.status(500).json({ error: "DB error" });
     }
     res.json(results);
