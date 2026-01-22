@@ -10,6 +10,9 @@ A web-based online examination system where admins upload questions using DOCX f
 - Timer-based quiz
 - Result with score
 
+Admin username- admin
+Admin password- admin123
+
 ## Tech Stack
 - Node.js
 - Express

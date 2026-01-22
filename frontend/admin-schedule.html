@@ -13,10 +13,11 @@ body {
   min-height: 100vh;
   background:
     linear-gradient(rgba(85,90,108,.8), rgba(105,93,116,.2)),
-    url("assets/bg_online_exam.png");
+    url("assets/bg_online_exam");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
+  
 }
 .card {
   border-radius: 14px;
@@ -54,10 +55,15 @@ body {
 .footer-social:hover {
   color: #052D72;
 }
+.no-fixed-navbar .navbar {
+  position: static !important;
+  padding-top: 0;
+
+}
 </style>
 </head>
 
-<body>
+<body class="no-fixed-navbar">
 
 <div id="navbar"></div>
 
@@ -101,8 +107,8 @@ body {
                   required>
             <option value="">Select difficulty</option>
             <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
             <option value="hard">Hard</option>
-            <option value="superhard">Super Hard</option>
           </select>
         </div>
 
@@ -184,7 +190,7 @@ Explanation: Culture strongly influences consumer behavior.
 <!-- SUPPORT CTA -->
 <div id="supportCTA"></div>
 <script>
-fetch("components/support-cta.html")
+fetch("components/support-cta")
   .then(res => res.text())
   .then(html => {
     document.getElementById("supportCTA").innerHTML = html;
@@ -198,10 +204,10 @@ fetch("components/support-cta.html")
 <script>
 if (localStorage.getItem("role") !== "admin") {
   alert("Admin only");
-  location.href = "login.html";
+  location.href = "/login";
 }
 
-fetch("components/navbar.html")
+fetch("/Nav")
   .then(r => r.text())
   .then(h => {
     const navbar = document.getElementById("navbar");
@@ -233,7 +239,7 @@ async function scheduleExam() {
   fd.append("file", fileInput.files[0]);
 
   try {
-    const response = await fetch("http://localhost:5000/api/exams/schedule", {
+    const response = await fetch("/api/exams/schedule", {
       method: "POST",
       body: fd
     });
@@ -242,7 +248,7 @@ async function scheduleExam() {
 
     if (response.ok) {
       alert("✅ Exam scheduled successfully!\nClick OK and go to the Exam Manager to check.");
-      window.location.href = "admin-exam-manager.html";
+      window.location.href = `/admin/exam-manager`;
     } else {
       alert("❌ Upload Failed: " + (data.error || "Unknown error occurred"));
     }
@@ -251,13 +257,13 @@ async function scheduleExam() {
   }
 }
 
-fetch("components/footer.html")
+fetch("components/footer")
   .then(r => r.text())
   .then(f => footer.innerHTML = f);
 
 function logout() {
   localStorage.clear();
-  window.location.href = "index.html";
+  window.location.href = "/Home";
 }
 </script>
 

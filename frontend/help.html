@@ -19,13 +19,14 @@ body {
   font-family: 'Roboto', sans-serif;
   background: #f4f8ff;
   color: #333;
+  padding-top: 0px;
 }
 
 /* HERO */
 .help-hero {
-  background: linear-gradient(135deg, #0173BA, #052D72);
+  background: linear-gradient(135deg, #052D72 ,#0173BA);
   color: white;
-  padding: 70px 20px;
+  padding: 70px 0px;
 }
 
 .help-hero h1 span {
@@ -204,7 +205,7 @@ body {
 
 <!-- NAVBAR LOAD -->
 <script>
-fetch("components/navbar.html")
+fetch("/Nav")
   .then(res => res.text())
   .then(html => {
     document.getElementById("navbar").innerHTML = html;
@@ -226,7 +227,7 @@ function applyNavbarAuth() {
 }
 function logout() {
   localStorage.clear();
-  window.location.href = "index.html";
+  window.location.href = "/Home";
 }
 </script>
 
@@ -238,13 +239,13 @@ function logout() {
 <div id="footer"></div>
 
 <script>
-fetch("components/footer.html")
+fetch("components/footer")
   .then(res => res.text())
   .then(data => document.getElementById("footer").innerHTML = data);
 </script>
 
 <script>
-fetch("components/support-cta.html")
+fetch("components/support-cta")
   .then(res => res.text())
   .then(html => {
     document.getElementById("supportCTA").innerHTML = html;

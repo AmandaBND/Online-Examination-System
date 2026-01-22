@@ -1,4 +1,4 @@
-const API = "http://localhost:5000/api";
+const API = `/api`;
 
 const examId = localStorage.getItem("examId");
 let timeLeft = parseInt(localStorage.getItem("examTime") || "120");
@@ -77,12 +77,12 @@ function submitQuiz() {
     .then(data => {
       localStorage.setItem("attemptId", data.attempt_id);
       localStorage.setItem("score", data.score);
-      window.location.href = "result.html";
+      window.location.href = "/result";
     });
 }
 
 // Load navbar
-fetch("components/navbar.html")
+fetch("/Nav")
   .then(res => res.text())
   .then(html => {
     document.getElementById("navbar").innerHTML = html;
@@ -104,11 +104,11 @@ function applyRoleUI() {
 
 function logout() {
   localStorage.clear();
-  location.href = "index.html";
+  location.href = "/Home";
 }
 
 // Load Navbar Component
-fetch("components/navbar.html")
+fetch("/Nav")
   .then(res => res.text())
   .then(html => {
     document.getElementById("navbar").innerHTML = html;
@@ -128,11 +128,11 @@ function applyRoleUI() {
   }
 
   if (role === "admin") {
-    adminMenu?.classList.remove("d-none"); // ✅ THIS LINE FIXES IT
+    adminMenu?.classList.remove("d-none"); 
   }
 }
 
 function logout() {
   localStorage.clear();
-  window.location.href = "login.html";
+  window.location.href = "/login";
 }

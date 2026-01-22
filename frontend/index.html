@@ -18,12 +18,14 @@
 body {
   font-family: 'Roboto', sans-serif;
   background: #f4f8ff;
+  padding-top: 0px;
 }
+
 
 /* HERO */
 .hero {
   position: relative;
-  background: url("assets/bg_online_exam.png") no-repeat right center;
+  background: url("assets/bg_online_exam") no-repeat right center;
   background-size: cover;
   background-color: #f4f8ff;
   padding: 70px 60px;
@@ -199,12 +201,12 @@ body {
           Easy
         </button>
         <button class="btn btn-outline-primary me-2 filter-btn"
-                data-difficulty="hard">
-          Hard
+                data-difficulty="medium">
+          Medium
         </button>
         <button class="btn btn-outline-primary filter-btn"
-                data-difficulty="superhard">
-          Super Hard
+                data-difficulty="hard">
+          Hard
         </button>
       </div>
 
@@ -216,7 +218,7 @@ body {
 <!-- SUPPORT CTA -->
 <div id="supportCTA"></div>
 <script>
-fetch("components/support-cta.html")
+fetch("/components/support-cta")
   .then(res => res.text())
   .then(html => {
     document.getElementById("supportCTA").innerHTML = html;
@@ -227,7 +229,7 @@ fetch("components/support-cta.html")
 <div id="footer"></div>
 
 <script>
-fetch("components/footer.html")
+fetch("/components/footer")
   .then(res => res.text())
   .then(data => document.getElementById("footer").innerHTML = data);
 </script>
@@ -236,7 +238,7 @@ fetch("components/footer.html")
 
 <!-- SCRIPT -->
 <script>
-const API = "http://localhost:5000/api/exams";
+const API = "/api/exams";
 let category = "";
 let difficulty = "";
 
@@ -313,7 +315,7 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
 function startExam(id, duration) {
   localStorage.setItem("examId", id);
   localStorage.setItem("examTime", duration * 60);
-  window.location.href = "exam.html";
+  window.location.href = "/exam";
 }
 
 loadExams();
@@ -321,7 +323,7 @@ loadExams();
 
 <!-- NAVBAR LOAD -->
 <script>
-fetch("components/navbar.html")
+fetch("/nav")
   .then(res => res.text())
   .then(html => {
     document.getElementById("navbar").innerHTML = html;
@@ -343,7 +345,7 @@ function applyNavbarAuth() {
 }
 function logout() {
   localStorage.clear();
-  window.location.href = "index.html";
+  window.location.href = "/Home";
 }
 </script>
 

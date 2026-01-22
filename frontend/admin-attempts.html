@@ -16,11 +16,12 @@ body {
       rgba(85, 90, 108, 0.8),
       rgba(105, 93, 116, 0.2)
     ),
-    url("assets/bg_online_exam.png");
+    url("assets/bg_online_exam");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
+  
 }
 
 /* MAIN */
@@ -75,11 +76,15 @@ body {
 .footer-social:hover {
   color: #052D72;
 }
+.no-fixed-navbar .navbar {
+  position: static !important;
+  padding-top: 0;
 
+}
 </style>
 </head>
 
-<body>
+<body class="no-fixed-navbar">
 
 <!-- NAVBAR -->
 <div id="navbar"></div>
@@ -110,7 +115,7 @@ body {
 <!-- SUPPORT CTA -->
 <div id="supportCTA"></div>
 <script>
-fetch("components/support-cta.html")
+fetch("components/support-cta")
   .then(res => res.text())
   .then(html => {
     document.getElementById("supportCTA").innerHTML = html;
@@ -120,14 +125,14 @@ fetch("components/support-cta.html")
 <div id="footer"></div>
 
 <script>
-fetch("components/footer.html")
+fetch("components/footer")
   .then(res => res.text())
   .then(data => document.getElementById("footer").innerHTML = data);
 </script>
 
 <!-- LOAD ATTEMPTS -->
 <script>
-fetch("http://localhost:5000/api/attempts")
+fetch("/api/attempts")
   .then(res => res.json())
   .then(data => {
     const table = document.getElementById("attemptsTable");
@@ -158,7 +163,7 @@ fetch("http://localhost:5000/api/attempts")
 
 <!-- LOAD NAVBAR + FIX ADMIN / LOGIN STATE -->
 <script>
-fetch("components/navbar.html")
+fetch("/Nav")
   .then(res => res.text())
   .then(html => {
     document.getElementById("navbar").innerHTML = html;
@@ -175,7 +180,7 @@ fetch("components/navbar.html")
 
 function logout() {
   localStorage.clear();
-  window.location.href = "index.html";
+  window.location.href = "/Home";
 }
 </script>
 

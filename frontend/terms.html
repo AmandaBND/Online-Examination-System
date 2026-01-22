@@ -184,15 +184,15 @@ body {
 
 <!-- LOAD COMPONENTS -->
 <script>
-fetch("components/navbar.html")
+fetch("/Nav")
   .then(r => r.text())
   .then(h => document.getElementById("navbar").innerHTML = h);
 
-fetch("components/footer.html")
+fetch("components/footer")
   .then(r => r.text())
   .then(f => document.getElementById("footer").innerHTML = f);
 
-fetch("components/support-cta.html")
+fetch("components/support-cta")
   .then(r => r.text())
   .then(c => document.getElementById("supportCTA").innerHTML = c);
 </script>

@@ -12,9 +12,10 @@ body {
   min-height: 100vh;
   background:
     linear-gradient(rgba(85,90,108,.8), rgba(105,93,116,.2)),
-    url("assets/bg_online_exam.png");
+    url("assets/bg_online_exam");
   background-size: cover;
   background-position: center;
+  
 }
 
 .card {
@@ -49,11 +50,15 @@ body {
 .footer-social:hover {
   color: #052D72;
 }
+.no-fixed-navbar .navbar {
+  position: static !important;
+  padding-top: 0;
+
+}
 </style>
 </head>
 
-<body>
-
+<body class="no-fixed-navbar">
 <div id="navbar"></div>
 
 <div class="container mt-5">
@@ -132,11 +137,11 @@ body {
 <script>
 if (localStorage.getItem("role") !== "admin") {
   alert("Admin only");
-  location.href = "login.html";
+  location.href = "/login";
 }
 
 // LOAD EXAMS
-fetch("http://localhost:5000/api/exams/manager")
+fetch("/api/exams/manager")
   .then(res => res.json())
   .then(data => {
     examTable.innerHTML = data.map(e => `
@@ -146,31 +151,37 @@ fetch("http://localhost:5000/api/exams/manager")
         <td>${e.difficulty}</td>
         <td>${e.duration} min</td>
         <td>${e.question_count}</td>
-        <td>
+        <td class="d-flex gap-2 flex-wrap">
           <button class="btn btn-sm btn-primary"
-            onclick="viewQuestions(${e.exam_id})">View</button>
+           onclick="viewQuestions(${e.exam_id})">View</button>
 
-          <button class="btn btn-sm btn-warning"
-            onclick="openEdit(${e.exam_id},
-              '${e.exam_name}',
-              '${e.category}',
-              '${e.difficulty}',
-              ${e.duration})">
-            Edit
-          </button>
+           <button class="btn btn-sm btn-warning"
+             onclick="openEdit(${e.exam_id},
+                              '${e.exam_name}',
+                              '${e.category}',
+                              '${e.difficulty}',
+                               ${e.duration})">
+                                Edit
+                                 </button>
 
-          <button class="btn btn-sm btn-danger"
-            onclick="deleteExam(${e.exam_id})">
-            Delete
-          </button>
-        </td>
+          <button class="btn btn-sm btn-success"
+          onclick="openShare(${e.exam_id}, '${e.exam_name}')">
+            Share
+            </button>
+
+         <button class="btn btn-sm btn-danger"
+          onclick="deleteExam(${e.exam_id})">
+          Delete
+         </button>
+         </td>
+
       </tr>
     `).join("");
   });
 
 // VIEW QUESTIONS
 function viewQuestions(examId) {
-  fetch(`http://localhost:5000/api/questions/${examId}`)
+  fetch(`/api/questions/${examId}`)
     .then(res => res.json())
     .then(data => {
       questionList.innerHTML = data.map((q,i) => `
@@ -201,7 +212,7 @@ function openEdit(id,title,category,difficulty,duration) {
 }
 
 function updateExam() {
-  fetch(`http://localhost:5000/api/exams/${editExamId.value}`, {
+  fetch(`/api/exams/${editExamId.value}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -216,14 +227,14 @@ function updateExam() {
 
 function deleteExam(id) {
   if (!confirm("Delete this exam?")) return;
-  fetch(`http://localhost:5000/api/exams/${id}`, { method:"DELETE" })
+  fetch(`/api/exams/${id}`, { method:"DELETE" })
     .then(() => location.reload());
 }
 
 
 </script>
 <script>
-fetch("components/navbar.html")
+fetch("/Nav")
   .then(res => res.text())
   .then(data => {
     document.getElementById("navbar").innerHTML = data;
@@ -246,7 +257,7 @@ fetch("components/navbar.html")
 <div id="footer"></div>
 
 <script>
-fetch("components/footer.html")
+fetch("components/footer")
   .then(res => res.text())
   .then(data => {
     document.getElementById("footer").innerHTML = data;
@@ -254,9 +265,64 @@ fetch("components/footer.html")
 
   function logout() {
   localStorage.clear();
-  window.location.href = "index.html";
+  window.location.href = "/Home";
 }
+ // share link logic
+let currentShareLink = "";
+
+function openShare(examId, examName) {
+  const baseUrl = window.location.origin;
+  currentShareLink = `${baseUrl}/exam?examId=${examId}`;
+
+  document.getElementById("shareLink").value = currentShareLink;
+  document.getElementById("shareExamTitle").innerText =
+    `Exam: ${examName}`;
+
+  new bootstrap.Modal(
+    document.getElementById("shareModal")
+  ).show();
+}
+
+function copyShareLink() {
+  navigator.clipboard.writeText(currentShareLink)
+    .then(() => {
+      alert("Exam link copied!");
+    });
+}
+
 </script>
+
+<!-- SHARE MODAL -->
+<div class="modal fade" id="shareModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4">
+
+      <h5 class="fw-bold mb-3">Share Exam</h5>
+
+      <p class="text-muted mb-2" id="shareExamTitle"></p>
+
+      <input
+        type="text"
+        id="shareLink"
+        class="form-control mb-3"
+        readonly
+      />
+
+      <div class="d-flex justify-content-end gap-2">
+        <button class="btn btn-outline-secondary"
+                data-bs-dismiss="modal">
+          Close
+        </button>
+
+        <button class="btn btn-primary"
+                onclick="copyShareLink()">
+          Copy Link
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
 
 
 </body>

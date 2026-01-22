@@ -20,11 +20,12 @@
           rgba(85, 90, 108, 0.8),
           rgba(105, 93, 116, 0.2)
         ),
-        url("assets/bg_online_exam.png");
+        url("assets/bg_online_exam");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       background-attachment: fixed;
+      padding-top: 20px;
     }
 
     .result-container {
@@ -88,6 +89,7 @@
       border-radius: 30px;
       font-weight: bold;
       font-size: 16px;
+      margin-top: 10px;
     }
     /* FOOTER */
 .footer {
@@ -115,11 +117,22 @@
 .footer-social:hover {
   color: #052D72;
 }
-
+.no-fixed-navbar .navbar {
+  position: static !important;
+  padding-top: 0;
+}
+.time-badge {
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 15px;
+  margin-left: 12px;
+  display: inline-block;
+}
   </style>
 </head>
 
-<body>
+<body class="no-fixed-navbar">
 
 <div id="navbar"></div>
 
@@ -130,9 +143,15 @@
       Great Job!
     </span>
 
+    <span id="timeSpent" class="time-badge">
+  ⏱ Time Spent: 0s
+</span>
     <span id="scoreBadge" class="score-badge">
       Score: 0
     </span>
+    
+
+  
   </div>
 </nav>
 
@@ -146,7 +165,7 @@
     <div id="resultContainer"></div>
 
     <div class="text-end mt-4">
-      <a href="index.html" class="btn btn-primary px-4">
+      <a href="/Home" class="btn btn-primary px-4">
         Back to Home
       </a>
     </div>
@@ -157,7 +176,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-fetch("components/navbar.html")
+fetch("/Nav")
   .then(res => res.text())
   .then(data => {
     document.getElementById("navbar").innerHTML = data;
@@ -170,7 +189,7 @@ if (localStorage.getItem("timeout") === "true") {
 
 const attemptId = localStorage.getItem("attemptId");
 
-fetch(`http://localhost:5000/api/attempts/result/${attemptId}`)
+fetch(`/api/attempts/result/${attemptId}`)
   .then(res => res.json())
   .then(data => {
     const container = document.getElementById("resultContainer");
@@ -222,7 +241,7 @@ fetch(`http://localhost:5000/api/attempts/result/${attemptId}`)
 
 function logout() {
   localStorage.clear();
-  window.location.href = "index.html";
+  window.location.href = "/Home";
 }
 </script>
 
@@ -230,9 +249,72 @@ function logout() {
 <div id="footer"></div>
 
 <script>
-fetch("components/footer.html")
+fetch("components/footer")
   .then(res => res.text())
   .then(data => document.getElementById("footer").innerHTML = data);
+
+const spent = parseInt(localStorage.getItem("timeSpent"));
+
+if (!isNaN(spent)) {
+  const min = Math.floor(spent / 60);
+  const sec = spent % 60;
+  document.getElementById("timeSpent").textContent =
+    `⏱ Time Spent: ${min} min ${sec} sec`;
+}
+
 </script>
+
+<!-- BACK CONFIRM MODAL (RESULT) -->
+<div class="modal fade" id="backConfirmResult" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold text-primary">
+          ℹ Leave Result Page?
+        </h5>
+      </div>
+
+      <div class="modal-body text-center">
+        <p class="mb-0">
+          Do you want to go back to the Home page?
+        </p>
+      </div>
+
+      <div class="modal-footer border-0 justify-content-center gap-3">
+        <button class="btn btn-outline-secondary px-4"
+                data-bs-dismiss="modal">
+          Stay
+        </button>
+
+        <button class="btn btn-primary px-4"
+                onclick="goHomeFromResult()">
+          Go Home
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function preventBackResult() {
+  history.pushState(null, "", location.href);
+
+  window.onpopstate = function () {
+    history.pushState(null, "", location.href);
+
+    const modal = new bootstrap.Modal(
+      document.getElementById("backConfirmResult")
+    );
+    modal.show();
+  };
+})();
+
+function goHomeFromResult() {
+  window.location.href = "/Home";
+}
+</script>
+
 </body>
 </html>
