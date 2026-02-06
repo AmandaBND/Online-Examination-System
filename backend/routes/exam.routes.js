@@ -2,7 +2,8 @@ const express = require("express");
 const db = require("../config/db");
 const router = express.Router();
 const multer = require("multer");
-const upload = multer({ dest: "backend/uploads/" });
+const path = require("path");
+const upload = multer({ dest: path.join(__dirname, "../uploads") });
 const mammoth = require("mammoth");
 
 

@@ -323,7 +323,7 @@ loadExams();
 
 <!-- NAVBAR LOAD -->
 <script>
-fetch("/nav")
+fetch("/Nav")
   .then(res => res.text())
   .then(html => {
     document.getElementById("navbar").innerHTML = html;
