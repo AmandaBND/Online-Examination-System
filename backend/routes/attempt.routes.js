@@ -3,14 +3,14 @@ const db = require("../config/db");
 const router = express.Router();
 
 router.post("/submit", (req, res) => {
-  const { exam_id, answers } = req.body;
-  let score = 0;
-  let processed = 0; 
+  const { exam_id, set_no, answers } = req.body;
 
-  
+  let score = 0;
+  let processed = 0;
+
   db.query(
-    "INSERT INTO attempts (exam_id, score) VALUES (?, 0)",
-    [exam_id],
+    "INSERT INTO attempts (exam_id, set_no, score) VALUES (?, ?, 0)",
+    [exam_id, set_no],
     (err, result) => {
       if (err) {
         console.error(err);
@@ -32,7 +32,6 @@ router.post("/submit", (req, res) => {
             const isCorrect = q[0].correct_option === ans.selected;
             if (isCorrect) score++;
 
-            
             db.query(
               "INSERT INTO answers (attempt_id, question_id, selected_option, is_correct) VALUES (?,?,?,?)",
               [attemptId, ans.question_id, ans.selected, isCorrect]
@@ -40,13 +39,11 @@ router.post("/submit", (req, res) => {
 
             processed++;
 
-           
             if (processed === answers.length) {
               db.query(
                 "UPDATE attempts SET score = ? WHERE attempt_id = ?",
                 [score, attemptId],
                 () => {
-                  
                   res.json({ attempt_id: attemptId, score });
                 }
               );
@@ -57,6 +54,7 @@ router.post("/submit", (req, res) => {
     }
   );
 });
+
 
 // Get result with unanswered questions
 router.get("/result/:attemptId", (req, res) => {
@@ -71,15 +69,20 @@ router.get("/result/:attemptId", (req, res) => {
       q.option_d,
       q.correct_option,
       q.explanation,
+      q.explanation_1,
+      q.explanation_2,
+      q.explanation_3,
       a.selected_option,
-      a.is_correct
+      a.is_correct,
+      e.exam_name
     FROM questions q
+    LEFT JOIN attempts at ON at.attempt_id = ?
+    JOIN exams e ON at.exam_id = e.exam_id
     LEFT JOIN answers a 
       ON q.question_id = a.question_id 
       AND a.attempt_id = ?
-    WHERE q.exam_id = (
-      SELECT exam_id FROM attempts WHERE attempt_id = ?
-    )
+    WHERE q.exam_id = at.exam_id
+      AND q.set_no = at.set_no
   `;
 
   db.query(sql, [attemptId, attemptId], (err, results) => {
@@ -90,6 +93,7 @@ router.get("/result/:attemptId", (req, res) => {
     res.json(results);
   });
 });
+
 
 
 

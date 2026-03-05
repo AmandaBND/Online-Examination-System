@@ -192,7 +192,11 @@ function viewQuestions(examId) {
           <p>C. ${q.option_c}</p>
           <p>D. ${q.option_d}</p>
           <p class="correct">Correct Answer: ${q.correct_option}</p>
-          <p><em>${q.explanation}</em></p>
+          ${q.explanation ? `<p><em>${q.explanation}</em></p>` : ""}
+          ${q.explanation_1 ? `<p>${q.explanation_1}</p>` : ""}
+          ${q.explanation_2 ? `<p>${q.explanation_2}</p>` : ""}
+          ${q.explanation_3 ? `<p>${q.explanation_3}</p>` : ""}
+
           <hr>
         </div>
       `).join("");
@@ -270,56 +274,202 @@ fetch("components/footer")
  // share link logic
 let currentShareLink = "";
 
+// function openShare(examId, examName) {
+//   const baseUrl = window.location.origin;
+
+//   const slug = examName
+//     .toLowerCase()
+//     .replace(/[^a-z0-9\s-]/g, "")
+//     .trim()
+//     .replace(/\s+/g, "-");
+
+//   currentShareLink = `${baseUrl}/exam_sets/${slug}`;
+
+//   document.getElementById("shareLink").value = currentShareLink;
+//   document.getElementById("shareExamTitle").innerText =
+//     `Exam: ${examName}`;
+
+//   new bootstrap.Modal(
+//     document.getElementById("shareModal")
+//   ).show();
+// }
 function openShare(examId, examName) {
-  const baseUrl = window.location.origin;
-  currentShareLink = `${baseUrl}/exam?examId=${examId}`;
+  const baseDomain = "https://onlineexamtest.com";
+  const slug = examName
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
 
-  document.getElementById("shareLink").value = currentShareLink;
-  document.getElementById("shareExamTitle").innerText =
-    `Exam: ${examName}`;
+  const mainLink = `${baseDomain}/exam_sets/${slug}`;
+  
+  // Set the Title
+  document.getElementById("shareExamTitle").innerText = `Exam: ${examName}`;
+  
+  // Set Main Link Input
+  document.getElementById("linkMain").value = mainLink;
 
-  new bootstrap.Modal(
-    document.getElementById("shareModal")
-  ).show();
+  // Generate the 5 Set Inputs
+  let setsHTML = "";
+  for (let i = 1; i <= 5; i++) {
+    const setUrl = `${mainLink}/set-${i}`;
+    setsHTML += `
+      <div class="mb-2">
+        <label class="small text-muted">Set ${i}</label>
+        <div class="input-group">
+          <input type="text" id="linkSet${i}" class="form-control form-control-sm" value="${setUrl}" readonly>
+          <button class="btn btn-sm btn-outline-primary" onclick="copyIndividual('linkSet${i}', this)">Copy Set ${i}</button>
+        </div>
+      </div>`;
+  }
+  document.getElementById("setLinksArea").innerHTML = setsHTML;
+
+  new bootstrap.Modal(document.getElementById("shareModal")).show();
 }
 
+// New function to handle individual copying
+function copyIndividual(inputId, btn) {
+  const input = document.getElementById(inputId);
+  input.select();
+  input.setSelectionRange(0, 99999); // For mobile
+
+  navigator.clipboard.writeText(input.value).then(() => {
+    const originalText = btn.innerHTML;
+    btn.innerHTML = "✔ Copied";
+    btn.classList.replace("btn-outline-primary", "btn-success");
+    btn.classList.replace("btn-primary", "btn-success");
+
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.classList.replace("btn-success", "btn-outline-primary");
+      btn.classList.replace("btn-success", "btn-primary");
+    }, 2000);
+  });
+}
+
+
+// function copyShareLink() {
+//   const input = document.getElementById("shareLink");
+//   const button = document.getElementById("copyBtn");
+//   const textSpan = document.getElementById("copyBtnText");
+
+//   if (!input) return;
+
+//   const textToCopy = currentShareLink || input.value;
+
+//   if (navigator.clipboard && window.isSecureContext) {
+//     navigator.clipboard.writeText(textToCopy)
+//       .then(() => showCopySuccess(button, textSpan))
+//       .catch(() => fallbackCopy(input, button, textSpan));
+//   } else {
+//     fallbackCopy(input, button, textSpan);
+//   }
+// }
 function copyShareLink() {
-  navigator.clipboard.writeText(currentShareLink)
-    .then(() => {
-      alert("Exam link copied!");
-    });
+  const input = document.getElementById("shareLink");
+  const button = document.getElementById("copyBtn");
+  const textSpan = document.getElementById("copyBtnText");
+
+  // Copy the entire content of the textarea
+  const textToCopy = input.value;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(textToCopy)
+      .then(() => showCopySuccess(button, textSpan))
+      .catch(() => fallbackCopy(input, button, textSpan));
+  } else {
+    fallbackCopy(input, button, textSpan);
+  }
 }
+
+function fallbackCopy(input, button, textSpan) {
+  input.removeAttribute("readonly");
+  input.select();
+  input.setSelectionRange(0, 99999);
+
+  try {
+    const ok = document.execCommand("copy");
+    if (ok) showCopySuccess(button, textSpan);
+  } catch (e) {
+    console.error("Copy failed");
+  }
+
+  input.setAttribute("readonly", true);
+  window.getSelection().removeAllRanges();
+}
+
+function showCopySuccess(button, textSpan) {
+
+  button.classList.remove("btn-primary");
+  button.classList.add("btn-success");
+
+  textSpan.innerHTML = "✔ Copied";
+
+  setTimeout(() => {
+    button.classList.remove("btn-success");
+    button.classList.add("btn-primary");
+    textSpan.innerHTML = "Copy Link";
+  }, 2000);
+}
+
 
 </script>
 
 <!-- SHARE MODAL -->
+<!--<div class="modal fade" id="shareModal" tabindex="-1">-->
+<!--  <div class="modal-dialog modal-dialog-centered">-->
+<!--    <div class="modal-content p-4">-->
+
+<!--      <h5 class="fw-bold mb-3">Share Exam</h5>-->
+
+<!--      <p class="text-muted mb-2" id="shareExamTitle"></p>-->
+
+<!--      <textarea-->
+<!--  id="shareLink"-->
+<!--  class="form-control mb-3"-->
+<!--  rows="7"-->
+<!--  readonly-->
+<!--></textarea>-->
+
+<!--      <div class="d-flex justify-content-end gap-2">-->
+<!--        <button class="btn btn-outline-secondary"-->
+<!--                data-bs-dismiss="modal">-->
+<!--          Close-->
+<!--        </button>-->
+
+<!--        <button id="copyBtn"-->
+<!--        class="btn btn-primary"-->
+<!--        onclick="copyShareLink()">-->
+<!--  <span id="copyBtnText">Copy Link</span>-->
+<!--</button>-->
+
+<!--      </div>-->
+
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
 <div class="modal fade" id="shareModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content p-4">
+      <h5 class="fw-bold mb-3">Share Exam Links</h5>
+      <p class="text-muted mb-3" id="shareExamTitle"></p>
 
-      <h5 class="fw-bold mb-3">Share Exam</h5>
-
-      <p class="text-muted mb-2" id="shareExamTitle"></p>
-
-      <input
-        type="text"
-        id="shareLink"
-        class="form-control mb-3"
-        readonly
-      />
-
-      <div class="d-flex justify-content-end gap-2">
-        <button class="btn btn-outline-secondary"
-                data-bs-dismiss="modal">
-          Close
-        </button>
-
-        <button class="btn btn-primary"
-                onclick="copyShareLink()">
-          Copy Link
-        </button>
+      <div id="linksContainer">
+        <label class="small fw-bold">Main Exam Link</label>
+        <div class="input-group mb-3">
+          <input type="text" id="linkMain" class="form-control" readonly>
+          <button class="btn btn-primary" onclick="copyIndividual('linkMain', this)">Copy</button>
+        </div>
+        
+        <hr>
+        <label class="small fw-bold mb-2">Individual Sets</label>
+        
+        <div id="setLinksArea"></div>
       </div>
 
+      <div class="d-flex justify-content-end mt-3">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
     </div>
   </div>
 </div>

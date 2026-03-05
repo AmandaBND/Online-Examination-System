@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <title>Exam</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
@@ -12,280 +11,529 @@
   >
 
   <style>
+    /* UI UPDATE: Background color matches reference image */
     body {
-    min-height: 100vh;
-    color: #000000;
+      min-height: 100vh;
+      color: #000000;
+      background-color: #f8f9fa; /* Light gray background */
+      margin: 0;
+      padding: 0;
+    }
 
-    background:
-      linear-gradient(
-        rgba(85, 90, 108, 0.8),
-        rgba(105, 93, 116, 0.2)
-      ),
-      url("assets/bg_online_exam");
+    /* UI UPDATE: Sticky Top Banner */
+    .top-promo-banner {
+      background-color: #1e3a8a; /* Navy blue */
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-weight: 600;
+      font-size: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10000;
+    }
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    /* Updated container for the overall exam area */
+    .exam-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* UI UPDATE: Clean Individual Question Box Styling */
+    .question-box {
+      background: #fff;
+      margin-bottom: 24px;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+      border: 1px solid #e5e7eb;
+    }
+
+    /* UI UPDATE: Question heading style from image */
+    .question-box h6 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+
+    /* UI UPDATE: Radio button layout */
+    .form-check {
+      padding: 10px 10px 10px 35px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+    }
+
+    .form-check-input {
+      width: 1.2em;
+      height: 1.2em;
+      margin-top: 0.25em;
+      cursor: pointer;
+    }
+
+    .form-check-label {
+      font-size: 1.05rem;
+      color: #374151;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Exam Title Style */
+    #examTitle {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #111;
+      text-align: center;
+      margin-bottom: 10px;
+    }
     
+    .exam-subtitle {
+        text-align: center;
+        color: #6b7280;
+        margin-bottom: 40px;
+    }
+
+    .sticky-timer {
+      position: fixed;
+      top: 100px;        
+      right: 20px;
+      z-index: 9999;
+      background: #fff;
+      color: #dc3545;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .btn-theme {
+      background-color: #1e3a8a;
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      padding: 14px 40px;
+      border-radius: 8px;
+    }
+
+    .btn-theme:hover {
+      background-color: #162d6b;
+      color: #fff;
+    }
+
+    /* Modal Styling */
+    .exam-info-title { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
+    .info-item { font-size: 18px; margin-bottom: 10px; }
+    .btn-start-grad {
+      background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+      border: none; color: white; padding: 12px 40px; border-radius: 12px;
+      font-weight: 600; transition: transform 0.2s; margin-top: 20px;
+    }
+    .btn-start-grad:hover { transform: scale(1.05); color: white; }
+
+/* NEED HELP FLOATING CTA */
+.help-cta {
+  display: none; /* ADD THIS LINE: Hidden by default */
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 280px;
+  background: #E9EEF5;
+  border-radius: 16px;
+  padding: 18px;
+  z-index: 9999;
+  animation: floatUp 1.2s ease-out forwards; 
+}
+
+.help-cta h6 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1E3A8A;
+  margin-bottom: 14px;
+}
+
+.help-cta p {
+  font-size: 14px;
+  color: #111827;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.btn-support {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1E3A8A;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  /* Added blinking animation here */
+  animation: fadePulse 2s ease-in-out infinite; 
+}
+
+.btn-support:hover {
+  background: #162D6B;
+}
+
+.arrow {
+  font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+.btn-support:hover .arrow {
+  transform: translateX(4px);
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadePulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* NEW COPYRIGHT FOOTER STYLE */
+.copyright-footer {
+    text-align: center;
+    padding: 30px 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* LEFT QUESTION NAVIGATION */
+.question-nav {
+  position: fixed;
+  left: 40px;
+  top: 240px;
+  width: 200px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 15px 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  z-index: 9998;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.nav-header {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #1e3a8a;
+}
+
+.nav-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.nav-item {
+  width: 30px;
+  height: 34px;
+  font-size: 14px;
+  border-radius: 6px;
+  background: #e5e7eb;
+  text-align: center;
+  line-height: 24px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nav-item.answered {
+  background: #1e3a8a;
+  color: #fff;
+}
+
+.nav-item:hover {
+  transform: scale(1.1);
+}
+
+@media (max-width: 992px) {
+  .question-nav {
+    display: none;
+  }
+}
+/* Faded upcoming question text */
+.next-preview {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #9ca3af;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+/* Next button style */
+.next-shadow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #111;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+  animation: shadowBlink 1.5s infinite;
+}
+
+.next-shadow-btn:hover {
+  color: #000;
+}
+
+@keyframes shadowBlink {
+  0% { box-shadow: 0 0 0 rgba(0,0,0,0); }
+  50% { box-shadow: 0 0 20px rgba(0,0,0,0.25); }
+  100% { box-shadow: 0 0 0 rgba(0,0,0,0); }
+}
+
+/* Styling for the close button */
+.close-cta {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  font-weight: bold;
+  color: #1E3A8A;
+  cursor: pointer;
+  display: none; /* Hidden by default (Desktop) */
+  line-height: 1;
+  padding: 5px;
+}
+
+/* Mobile Specific Adjustments */
+@media (max-width: 768px) {
+  .help-cta {
+    width: 90%; /* Make it wider but centered on mobile */
+    left: 5%;
+    right: 5%;
+    bottom: 15px;
+    padding: 15px;
   }
 
-    .exam-container {
-      background: #fff;
-      color: #000;
-      border-radius: 12px;
-      padding: 30px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-    }
-
-    .question-box {
-      margin-bottom: 25px;
-      padding-bottom: 15px;
-      border-bottom: 1px solid #ddd;
-    }
-
-    .timer {
-      font-size: 20px;
-      font-weight: bold;
-      color: #dc3545;
-    }
-    
-.sticky-timer {
-  position: fixed;
-  top: 90px;        
-  right: 20px;
-  z-index: 9999;
-  background: #fff;
-  color: #dc3545;
-  padding: 10px 18px;
-  border-radius: 30px;
-  font-weight: bold;
-  font-size: 18px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-}
-
-.start-modal {
-  border-radius: 12px;
-  padding: 10px;
-}
-
-.start-modal .modal-body {
-  padding: 30px 20px;
-}
-
-.start-modal p {
-  font-size: 16px;
-}
-/* FOOTER */
-.footer {
-  background: #f8f9fc;
-  border-top: 1px solid #e5e7eb;
-}
-
-.footer-link {
-  color: #555;
-  text-decoration: none;
-}
-
-.footer-link:hover {
-  color: #0173BA;
-  text-decoration: underline;
-}
-
-.footer-social {
-  color: #0173BA;
-  font-size: 18px;
-  text-decoration: none;
-}
-
-.footer-social:hover {
-  color: #052D72;
-}
-
-
-.btn-theme {
-  background-color: #0173BA;
-  border-color: #0173BA;
-  color: #fff;
-  font-weight: 600;
-}
-
-.btn-theme:hover {
-  background-color: #052D72;
-  border-color: #052D72;
-  color: #fff;
-}
-.no-fixed-navbar .navbar {
-  position: static !important;
-  padding-top: 0;
-
+  .close-cta {
+    display: block; /* Show only on mobile */
+  }
+  
+  .help-cta p {
+    margin-bottom: 8px;
+    font-size: 13px; /* Slightly smaller text for mobile */
+  }
 }
 
   </style>
 </head>
 
-<body class="no-fixed-navbar">
+<body>
 
-<!-- NAVBAR PLACEHOLDER -->
-<div id="navbar"></div>
-
-<!-- Timer -->
-<div id="timer" class="sticky-timer">
-  ⏱ 00:00
+<div class="top-promo-banner">
+    Pass Any OA Exam Now & Pay After You Pass. Contact Us!
 </div>
 
-<!-- HEADER -->
-<nav class="navbar navbar-dark bg-transparent">
-  <div class="container">
-    <span class="navbar-brand fw-bold fs-4">
-      
-    </span>
-  </div>
-</nav>
 
-<!-- MAIN -->
+<div id="timer" class="sticky-timer">⏱ 00:00</div>
+
+<div id="questionNav" class="question-nav d-none">
+  <div class="nav-header">
+    Answered: <span id="answeredCount">0</span> / <span id="totalCount">0</span>
+  </div>
+  <div id="navList" class="nav-list"></div>
+</div>
+
 <div class="container mt-5">
+    <h3 id="examTitle">Exam</h3>
+    <p class="exam-subtitle">Test your knowledge of OA Exam with these practice questions. Each question includes detailed explanations to help you understand the correct answers.</p>
+
   <div class="exam-container">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <h3 class="fw-bold">Exam</h3>
-      
-    </div>
-
-    <!-- QUESTIONS -->
     <form id="quizForm" style="display:none;"></form>
-
-    <div class="text-end mt-4">
-      <button id="submitBtn" class="btn btn-theme px-5" onclick="submitQuiz()">
-       Submit Exam
-      </button>
-    </div>
-
-  </div>
-</div>
-
-<!-- START EXAM MODAL -->
-<div class="modal fade" id="startExamModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content start-modal">
-
-      <div class="modal-body text-center">
-        <p class="fw-bold text-danger mb-4">
-          Are you sure you want to start?
-        </p>
-
-        <div class="d-flex justify-content-center gap-3">
-          <button class="btn btn-outline-secondary px-4"
-                  data-bs-dismiss="modal">
-            Cancel
-          </button>
-
-         <button class="btn btn-theme px-4"
-        onclick="startExam()">
-        Start Exam
+    
+    <div class="text-center mt-5 mb-5">
+        <button id="submitBtn" class="btn btn-theme px-5" onclick="submitQuiz()">
+          Submit Exam
         </button>
-
-        </div>
-      </div>
-
     </div>
   </div>
 </div>
 
+<div class="modal fade" id="startExamModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+      <div class="modal-body p-5 text-center">
+        <h4 class="exam-info-title">Exam Information</h4>
+        <div class="info-item">Total Questions: <span id="infoTotalQ">--</span></div>
+        <div class="info-item">Total Time: <span id="infoTotalTime">--</span></div>
+        <div class="info-item">Time Per Question: <span id="infoTimePerQ">--</span></div>
+        <div class="mt-4 text-start p-3 bg-light rounded">
+          <h6 class="fw-bold">Disclaimer :-</h6>
+          <p class="small mb-0">OA Practice is an independent provider of free resources and exam prep. We are not affiliated with any university. All materials are created solely for student success..</p>
+        </div>
+        <button class="btn btn-start-grad" onclick="startExam()">Start Free Exam</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-  let totalQuestions = 0;
+let totalQuestions = 0;
+let durationMinutes = 0;
+let timeLeft = 0;
+let timerInterval;
+let examStarted = false;
 
-fetch("/Nav")
-  .then(res => res.text())
-  .then(html => {
-    document.getElementById("navbar").innerHTML = html;
-    applyNavbarAuth();
-  });
+let currentPage = 0;
+const questionsPerPage = 5;
+let allQuestionsData = [];
+
+
+window.onload = () => {
+  // Existing Nav fetch...
+  fetch("/Nav")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("navbar").innerHTML = html;
+      applyNavbarAuth();
+    });
+
+  // FIX: Prioritize URL parameters for direct set links
+  const params = new URLSearchParams(window.location.search);
+  const examId = params.get("examId") || localStorage.getItem("examId");
+  const setNo = params.get("setNo") || localStorage.getItem("setNo");
+
+  // Crucial: Save them to localStorage immediately so subsequent 
+  // function calls (like loadQuestions) can find them
+  if (examId) localStorage.setItem("examId", examId);
+  if (setNo) localStorage.setItem("setNo", setNo);
+
+  if (!examId) {
+      alert("Invalid Exam Link");
+      return;
+  }
+
+  fetch(`/api/exams`)
+    .then(res => res.json())
+    .then(exams => {
+      const exam = exams.find(e => e.exam_id == examId);
+      if (exam) {
+        // Use the variables we just extracted
+        fetch(`/api/questions/${examId}?setNo=${setNo}`)
+          .then(res => res.json())
+          .then(questions => {
+            totalQuestions = questions.length;
+            const totalSecs = exam.duration * 60;
+            const timePerQSecs = totalQuestions > 0 ? Math.floor(totalSecs / totalQuestions) : 0;
+
+            document.getElementById("infoTotalQ").textContent = totalQuestions;
+            document.getElementById("infoTotalTime").textContent = `${exam.duration} mins`;
+            
+            let perQMin = Math.floor(timePerQSecs / 60);
+            let perQSec = timePerQSecs % 60;
+            document.getElementById("infoTimePerQ").textContent = `${perQMin} min ${perQSec} secs`;
+
+            new bootstrap.Modal(document.getElementById("startExamModal")).show();
+          });
+      }
+    });
+};
 
 function applyNavbarAuth() {
   const role = localStorage.getItem("role");
-
   const adminMenu = document.getElementById("adminMenu");
   const loginLink = document.getElementById("loginLink");
   const logoutBtn = document.getElementById("logoutBtn");
-
   if (role === "admin") {
     adminMenu?.classList.remove("d-none");
     loginLink?.classList.add("d-none");
     logoutBtn?.classList.remove("d-none");
   }
 }
-function logout() {
-  localStorage.clear();
-  window.location.href = "/Home";
-}
-
-
-let durationMinutes = 0;
-let timeLeft = 0;
-let timerInterval;
-let examStarted = false;
-
-
-window.onload = () => {
-  new bootstrap.Modal(
-    document.getElementById("startExamModal")
-  ).show();
-};
-
 
 function startExam() {
-  examStarted = true;
-  document.getElementById("quizForm").style.display = "block";
+    examStarted = true;
+    
+    document.querySelector('.help-cta').style.display = 'block';
+    
+    document.getElementById("quizForm").style.display = "block";
+    const modalEl = document.getElementById("startExamModal");
+    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+    if (modalInstance) modalInstance.hide();
 
-  bootstrap.Modal.getInstance(
-    document.getElementById("startExamModal")
-  ).hide();
+    const examId = localStorage.getItem("examId") || getExamId();
 
-  const examId = localStorage.getItem("examId") || getExamId();
-
-  fetch(`/api/exams`)
-    .then(res => res.json())
-    .then(exams => {
-      const exam = exams.find(e => e.exam_id == examId);
-      durationMinutes = exam.duration; // 🔥 FROM DB
-      timeLeft = durationMinutes * 60;
-
-      loadQuestions();
-      startTimer();
-    });
-  localStorage.setItem("examStartTime", Date.now());
-
+    fetch(`/api/exams`)
+        .then(res => res.json())
+        .then(exams => {
+            const exam = exams.find(e => e.exam_id == examId);
+            if (exam) {
+                localStorage.setItem("currentExamName", exam.exam_name || exam.name);
+                // RESUME LOGIC: Use timeLeft from storage if available, otherwise use full duration
+                localStorage.setItem("totalDuration", exam.duration);
+                let savedTime = localStorage.getItem("timeLeft");
+                
+                if (savedTime && parseInt(savedTime) > 0) {
+                    timeLeft = parseInt(savedTime);
+                } else {
+                    timeLeft = (exam.duration * 60);
+                }
+                
+                document.getElementById("examTitle").textContent = exam.exam_name || exam.name || "Exam";
+                document.title = exam.exam_name || exam.name || "Exam";
+            }
+            loadQuestions();
+            startTimer();
+        });
+    
+    // Set start time only if not already set (for time spent calculation)
+    if(!localStorage.getItem("examStartTime")) {
+        localStorage.setItem("examStartTime", Date.now());
+    }
 }
-
-
 
 function startTimer() {
-  const timerEl = document.getElementById("timer");
+    const timerEl = document.getElementById("timer");
+    
+    // Clear any existing interval to prevent "double speed" timers
+    if (timerInterval) clearInterval(timerInterval);
+    
+    timerInterval = setInterval(() => {
+        
+        // Prevent negative time display
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            timeLeft = 0; 
+            timerEl.textContent = `⏱ 0:00`;
+            autoSubmit();
+            return;
+        }
+        
+        let min = Math.floor(timeLeft / 60);
+        let sec = timeLeft % 60;
+        timerEl.textContent = `⏱ ${min}:${sec.toString().padStart(2,"0")}`;
+        
+        // Save remaining time to localStorage every second
+        localStorage.setItem("timeLeft", timeLeft);
 
-  timerInterval = setInterval(() => {
-    let min = Math.floor(timeLeft / 60);
-    let sec = timeLeft % 60;
-
-    timerEl.textContent = `⏱ ${min}:${sec.toString().padStart(2,"0")}`;
-
-    if (timeLeft <= Math.min(60, durationMinutes * 60 * 0.25)) {
-  timerEl.style.color = "red";
-}
-
-
-    // Time out
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      timerEl.innerHTML = "<span class='text-danger'>⛔ TIME OUT</span>";
-      autoSubmit();
-    }
-
-    timeLeft--;
-  }, 1000);
+        timeLeft--;
+    }, 1000);
 }
 
 function getExamId() {
@@ -293,214 +541,322 @@ function getExamId() {
   return params.get("examId");
 }
 
-
 function loadQuestions() {
-  const examId = localStorage.getItem("examId") || getExamId();
-  
+    const examId = localStorage.getItem("examId");
+    const setNo = localStorage.getItem("setNo");
+    const savedAnswers = JSON.parse(localStorage.getItem("savedAnswers") || "{}");
 
-  fetch(`/api/questions/${examId}`)
-    .then(res => res.json())
-    .then(data => {
-      const form = document.getElementById("quizForm");
-      form.innerHTML = "";
-      totalQuestions = data.length;
+    fetch(`/api/questions/${examId}?setNo=${setNo}`)
+        .then(res => res.json())
+        .then(data => {
 
-      data.forEach((q, index) => {
-        form.innerHTML += `
-          <div class="question-box">
-            <h6>${index + 1}. ${q.question}</h6>
+            // Store all questions globally (required for pagination)
+            allQuestionsData = data;
 
-            ${["A","B","C","D"].map(opt => `
-              <div class="form-check">
-                <input class="form-check-input"
-                  type="radio"
-                  name="q${q.question_id}"
-                  value="${opt}">
-                <label class="form-check-label">
-                  ${opt}. ${q["option_" + opt.toLowerCase()]}
-                </label>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      });
-    });
+            const form = document.getElementById("quizForm");
+            form.innerHTML = "";
+
+            totalQuestions = data.length;
+            document.getElementById("totalCount").textContent = totalQuestions;
+            document.getElementById("questionNav").classList.remove("d-none");
+
+            const navList = document.getElementById("navList");
+            navList.innerHTML = "";
+
+            // LEFT NAV (unchanged logic)
+            data.forEach((q, index) => {
+                navList.innerHTML += `
+                  <div class="nav-item" id="nav_${q.question_id}" onclick="scrollToQuestion(${index})">
+                    ${index + 1}
+                  </div>
+                `;
+            });
+
+            // Pagination start from first page
+            currentPage = 0;
+
+            renderPaginatedQuestions(savedAnswers);
+
+            setTimeout(updateNavStatus, 100);
+        });
 }
+function renderPaginatedQuestions(savedAnswers) {
+    const form = document.getElementById("quizForm");
+
+    const start = currentPage * questionsPerPage;
+    const end = start + questionsPerPage;
+    const pageQuestions = allQuestionsData.slice(start, end);
+
+    let newHtml = ""; // Build a string for ONLY the new questions
+
+    pageQuestions.forEach((q, index) => {
+        const qName = `q${q.question_id}`;
+
+        // Prevent duplicate rendering
+        if (document.getElementById(`question_${q.question_id}`)) return;
+
+        newHtml += `
+            <div class="question-box" id="question_${q.question_id}">
+                <h6>Question ${start + index + 1}: ${q.question}</h6>
+                ${["A","B","C","D"].map(opt => {
+                    const isChecked = savedAnswers[qName] === opt ? "checked" : "";
+                    return `
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="${qName}" id="${qName}_${opt}"
+                                   value="${opt}" ${isChecked}
+                                   onchange="handleAnswerChange()">
+                            <label class="form-check-label" for="${qName}_${opt}">
+                                ${q["option_" + opt.toLowerCase()]}
+                            </label>
+                        </div>`;
+                }).join("")}
+            </div>
+        `;
+    });
+
+    // FIX: Use insertAdjacentHTML instead of innerHTML += 
+    // This appends the new HTML before the end of the form without refreshing existing elements.
+    form.insertAdjacentHTML('beforeend', newHtml);
+
+    renderNextButton(end < totalQuestions);
+}
+function renderNextButton(hasNext) {
+
+    // Remove old Next button if exists
+    const oldBtn = document.getElementById("nextPageBtn");
+    if (oldBtn) oldBtn.remove();
+    const oldPreview = document.getElementById("nextPreviewText");
+    if (oldPreview) oldPreview.remove();
+    
+
+    if (!hasNext) return;
+
+    const form = document.getElementById("quizForm");
+    const nextQuestionNumber = (currentPage + 1) * questionsPerPage + 1;
+    
+    
+
+    form.innerHTML += `
+        
+        <div id="nextPreviewText" class="next-preview">
+            Question ${nextQuestionNumber}
+        </div>
+
+        <div class="text-center mt-2" id="nextPageBtn">
+            <button type="button"
+                    class="btn next-shadow-btn"
+                    onclick="nextPage()">
+                Next
+                <span style="font-size:22px;">↓</span>
+            </button>
+        </div>
+    `;
+}
+function nextPage() {
+    // Save current selections before adding next set
+    saveCurrentProgress();
+    updateNavStatus();
+
+    const totalPages = Math.ceil(totalQuestions / questionsPerPage);
+
+    if (currentPage + 1 < totalPages) {
+        currentPage++;
+
+        // Append next 5 without clearing anything
+        renderPaginatedQuestions(
+            JSON.parse(localStorage.getItem("savedAnswers") || "{}")
+        );
+
+        // IMPORTANT: no scroll to top
+        // (removed window.scrollTo)
+    } else {
+        submitQuiz();
+    }
+}
+function handleAnswerChange() {
+    saveCurrentProgress();
+    updateNavStatus();
+}
+
+function updateNavStatus() {
+  const checkedInputs = document.querySelectorAll("input[type=radio]:checked");
+  const answeredMap = {};
+
+  checkedInputs.forEach(input => {
+    answeredMap[input.name] = true;
+  });
+
+  let answeredCount = 0;
+
+  Object.keys(answeredMap).forEach(name => {
+    const questionId = name.substring(1);
+    const navItem = document.getElementById(`nav_${questionId}`);
+    if (navItem) {
+      navItem.classList.add("answered");
+      answeredCount++;
+    }
+  });
+
+  document.getElementById("answeredCount").textContent = answeredCount;
+}
+
+function confirmLeave() {
+    const examId = localStorage.getItem("examId");
+    window.location.href = "https://oapractice.com/contact";
+}
+
+// Ensure progress is saved if the user closes the tab/browser
+window.addEventListener('beforeunload', saveCurrentProgress);
 
 function submitQuiz() {
   if (!examStarted) return;
-
-  const answeredCount =
-    document.querySelectorAll("input[type=radio]:checked").length;
-
-  //  Not all questions answered
+  const answeredCount = document.querySelectorAll("input[type=radio]:checked").length;
   if (answeredCount !== totalQuestions) {
-    const modal = new bootstrap.Modal(
-      document.getElementById("allRequiredModal")
-    );
-    modal.show();
+    new bootstrap.Modal(document.getElementById("allRequiredModal")).show();
     return;
   }
+  new bootstrap.Modal(document.getElementById("submitConfirmModal")).show();
+}
 
+function confirmFinalSubmission() {
+  const modalInstance = bootstrap.Modal.getInstance(document.getElementById("submitConfirmModal"));
+  if (modalInstance) modalInstance.hide();
   clearInterval(timerInterval);
   sendAnswers(false);
 }
 
-
-// Auto submit
 function autoSubmit() {
-  const answeredCount =
-    document.querySelectorAll("input[type=radio]:checked").length;
-
-  
-  if (answeredCount === 0) {
-    const btn = document.getElementById("submitBtn");
-
-    btn.textContent = "Go Back Home";
-    btn.classList.remove("btn-theme");
-    btn.classList.add("btn-danger");
-
-    btn.onclick = () => {
-      localStorage.clear();
-      window.location.href = "/Home";
-    };
-
-    return; 
-  }
-
-  
   sendAnswers(true);
 }
 
-
-
 function sendAnswers(isTimeout) {
   const examId = localStorage.getItem("examId");
+  const setNo = localStorage.getItem("setNo");
   const answers = [];
-
-  document.querySelectorAll("input[type=radio]:checked")
-    .forEach(input => {
-      answers.push({
-        question_id: input.name.substring(1),
-        selected: input.value
-      });
-    });
-  const startTime = parseInt(localStorage.getItem("examStartTime"));
-  const spentSeconds = Math.floor((Date.now() - startTime) / 1000);
-
-  localStorage.setItem("timeSpent", spentSeconds);
-
+  document.querySelectorAll("input[type=radio]:checked").forEach(input => {
+    answers.push({ question_id: input.name.substring(1), selected: input.value });
+  });
+  
+  const totalAllocatedSeconds = parseInt(localStorage.getItem("totalDuration")) * 60;
+    const actualTimeSpent = totalAllocatedSeconds - timeLeft;
+    localStorage.setItem("timeSpent", actualTimeSpent);
 
   fetch(`/api/attempts/submit`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ exam_id: examId, answers })
+    body: JSON.stringify({ exam_id: examId, set_no: setNo, answers })
   })
   .then(res => res.json())
   .then(result => {
     localStorage.setItem("attemptId", result.attempt_id);
     localStorage.setItem("timeout", isTimeout);
+    // IMPORTANT: Remove the active lock and time only on completion
+        localStorage.removeItem("exam_active");
+        localStorage.removeItem("timeLeft");
+        localStorage.removeItem("examStartTime");
+        localStorage.removeItem("savedAnswers");
     window.location.href = `/result`;
   });
 }
 
-// Logout
-function logout() {
-  localStorage.clear();
-  window.location.href = "/Home";
-}
-</script>
 
-<!-- FOOTER -->
-<div id="footer"></div>
+// 5. MAXIMUM HARD BLOCK (TRAP NAVIGATION)
+(function handleBack() {
+    const targetUrl = "https://oapractice.com/contact";
 
-<script>
-fetch("components/footer")
-  .then(res => res.text())
-  .then(data => document.getElementById("footer").innerHTML = data);
-</script>
+    // 1. Initial history buffer
+    for (let i = 0; i < 10; i++) {
+        history.pushState(null, null, location.href);
+    }
 
-<!-- BACK CONFIRM MODAL (EXAM) -->
-<div class="modal fade" id="backConfirmExam" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 shadow">
+    window.addEventListener('popstate', function () {
+        if (examStarted) {
+            // Show your existing exit confirmation modal
+            const leaveModal = new bootstrap.Modal(document.getElementById("leaveConfirmModal"));
+            leaveModal.show();
 
-      <div class="modal-header border-0">
-        <h5 class="modal-title text-danger fw-bold">
-          ⚠ Back?
-        </h5>
-      </div>
+            // Re-push state so they stay on the current page while modal is open
+            history.pushState(null, null, location.href);
 
-      <div class="modal-body text-center">
-        <p class="mb-0">
-          Are you sure you want to go back?<br>
-          <strong>Your progress will be lost.</strong>
-        </p>
-      </div>
+            // If they click back again while modal is already up, force redirect
+            window.addEventListener('popstate', function() {
+                window.location.replace(targetUrl);
+            }, { once: true });
+        }
+    });
 
-      <div class="modal-footer border-0 justify-content-center gap-3">
-        <button class="btn btn-outline-secondary px-4"
-                data-bs-dismiss="modal">
-          Cancel
-        </button>
-
-        <button class="btn btn-danger px-4"
-                onclick="restartExam()">
-          Back
-        </button>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<script>
-(function preventBackExam() {
-  history.pushState(null, "", location.href);
-
-  window.onpopstate = function () {
-    history.pushState(null, "", location.href);
-
-    const modal = new bootstrap.Modal(
-      document.getElementById("backConfirmExam")
-    );
-    modal.show();
-  };
+    // Catch users attempting to use keyboard shortcuts
+    window.addEventListener('keydown', function(e) {
+        if ((e.altKey && e.key === 'ArrowLeft') || (e.metaKey && e.key === '[')) {
+            e.preventDefault();
+            const leaveModal = new bootstrap.Modal(document.getElementById("leaveConfirmModal"));
+            leaveModal.show();
+        }
+    });
 })();
+
+function saveCurrentProgress() {
+    if (!examStarted) return;
+
+    // 1. Save remaining time
+    localStorage.setItem("timeLeft", timeLeft);
+
+    // 2. Save all answered questions
+    const currentAnswers = {};
+    document.querySelectorAll("input[type=radio]:checked").forEach(input => {
+        currentAnswers[input.name] = input.value;
+    });
+    localStorage.setItem("savedAnswers", JSON.stringify(currentAnswers));
+}
 
 function restartExam() {
   localStorage.clear();
   window.location.href = "/Home";
 }
-
 </script>
 
-<!-- ALL QUESTIONS REQUIRED MODAL -->
 <div class="modal fade" id="allRequiredModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 shadow">
+    <div class="modal-content rounded-4"><div class="modal-body text-center p-4">Please answer all questions.</div><div class="modal-footer border-0 justify-content-center"><button class="btn btn-theme" data-bs-dismiss="modal">OK</button></div></div>
+  </div>
+</div>
 
-      <div class="modal-header border-0">
-        <h5 class="modal-title text-danger fw-bold">
-          ⚠ Incomplete Exam
-        </h5>
+<div class="modal fade" id="submitConfirmModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4"><div class="modal-body text-center p-4">Are you sure you want to submit?</div><div class="modal-footer border-0 justify-content-center"><button class="btn btn-secondary" data-bs-dismiss="modal">No</button><button class="btn btn-theme" onclick="confirmFinalSubmission()">Yes, Submit</button></div></div>
+  </div>
+</div>
+
+<div class="modal fade" id="leaveConfirmModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+      <div class="modal-body p-4 text-center">
+        <h5 class="fw-bold mb-3">Your exam is in progress!</h5>
+        <p class="text-muted">Your current progress will be saved. Do you want to leave and contact support?</p>
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          <button class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Stay</button>
+          <button class="btn btn-theme px-4" onclick="confirmLeave()">Go Back</button>
+        </div>
       </div>
-
-      <div class="modal-body text-center">
-        <p class="mb-0 fs-6">
-          Please answer <strong>all questions</strong><br>
-          before submitting the exam.
-        </p>
-      </div>
-
-      <div class="modal-footer border-0 justify-content-center">
-        <button class="btn btn-theme px-4" data-bs-dismiss="modal">
-          OK
-        </button>
-      </div>
-
     </div>
   </div>
+</div>
+
+<footer class="copyright-footer">
+    <p class="mb-0">© 2026 Online Examination System. All rights reserved.</p>
+</footer>
+
+<div class="help-cta">
+    <button type="button" class="close-cta" onclick="this.parentElement.style.display='none'">×</button>
+    
+  <h6>Need Guaranteed Results?</h6>
+  <p>
+    Our exam support service guarantees you'll pass your OA on the first attempt. Pay only after you pass!
+  </p>
+  <a href="https://oapractice.com/contact" class="btn-support">
+    Get Exam Support <span class="arrow">→</span>
+  </a>
 </div>
 
 </body>

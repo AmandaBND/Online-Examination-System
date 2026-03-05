@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Sets - Online Examination System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background: #f4f8ff; }
+        .exam-card { border-radius: 14px; transition: 0.2s; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .exam-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .set-badge { background: #0173BA; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; }
+        
+        /* NEED HELP FLOATING CTA */
+.help-cta {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 280px;
+  background: #E9EEF5;
+  border-radius: 16px;
+  padding: 18px;
+  z-index: 9999;
+  /* Removed fadePulse from here, kept floatUp */
+  animation: floatUp 1.2s ease-out forwards; 
+}
+
+.help-cta h6 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1E3A8A;
+  margin-bottom: 14px;
+}
+
+.help-cta p {
+  font-size: 14px;
+  color: #111827;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.btn-support {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1E3A8A;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  /* Added blinking animation here */
+  animation: fadePulse 2s ease-in-out infinite; 
+}
+
+.btn-support:hover {
+  background: #162D6B;
+}
+
+.arrow {
+  font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+.btn-support:hover .arrow {
+  transform: translateX(4px);
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadePulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+
+
+
+    </style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                   
+                </ol>
+            </nav>
+            <h2 class="fw-bold" id="examTitle">Available Sets</h2>
+            <p class="text-muted" id="examSubTitle">Choose a set to begin your practice.</p>
+        </div>
+    </div>
+
+    <div class="row" id="setList">
+        </div>
+</div>
+<!-- SUPPORT CTA -->
+<div id="supportCTA"></div>
+<script>
+fetch("/components/support-cta")
+  .then(res => res.text())
+  .then(html => {
+    document.getElementById("supportCTA").innerHTML = html;
+  });
+</script>
+<div id="footer"></div>
+<!-- Floating CTA -->
+<div class="help-cta">
+  <h6>Need Guaranteed Results?</h6>
+  <p>
+    Our exam support service guarantees you'll pass your OA on the first attempt. Pay only after you pass!
+  </p>
+  <a href="https://oapractice.com/contact" class="btn-support">
+    Get Exam Support <span class="arrow">→</span>
+  </a>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let examId = null;
+
+// Get query parameter
+const urlParams = new URLSearchParams(window.location.search);
+examId = urlParams.get("examId");
+
+// Extract slug from clean URL
+const pathParts = window.location.pathname.split("/");
+let slug = null;
+
+// Check if URL is /exam_sets/slug
+if (pathParts.length >= 3 && pathParts[1] === "exam_sets") {
+    slug = pathParts[2];
+}
+
+console.log("ExamId:", examId);
+console.log("Slug:", slug);
+
+
+   function loadSets() {
+
+    // Case 1: If examId exists (old method)
+    if (examId) {
+        loadSetsByExamId(examId);
+        return;
+    }
+
+    // Case 2: If slug exists (clean URL method)
+    if (slug) {
+        fetch(`/api/exams/slug/${slug}`)
+            .then(res => {
+                if (!res.ok) throw new Error("Exam not found");
+                return res.json();
+            })
+            .then(data => {
+                examId = data.exam_id;
+                loadSetsByExamId(examId);
+            })
+            .catch(() => {
+                showInvalidLink();
+            });
+        return;
+    }
+
+    // Neither exists
+    showInvalidLink();
+}
+
+function loadSetsByExamId(id) {
+    fetch(`/api/questions/sets/${id}`)
+        .then(res => res.json())
+        .then(sets => {
+            const list = document.getElementById("setList");
+            if (!sets.length) {
+                list.innerHTML = "<div class='alert alert-warning'>No sets available.</div>";
+                return;
+            }
+
+            document.getElementById("examTitle").innerText = sets[0].exam_name;
+            document.getElementById("examSubTitle").innerText = `${sets[0].category} • Choose a set to begin`;
+            list.innerHTML = "";
+
+            sets.forEach(s => {
+                // Check if this specific set is the one currently "Active/Paused"
+                const isActive = localStorage.getItem("exam_active") === "true";
+                const activeSet = localStorage.getItem("setNo");
+                const activeExam = localStorage.getItem("examId");
+                
+                const isThisSetPaused = isActive && activeSet == s.set_no && activeExam == id;
+
+                list.innerHTML += `
+                    <div class="col-md-4 mb-4">
+                        <div class="card exam-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0">Set ${s.set_no}</h5>
+                                ${isThisSetPaused ? 
+                                    '<span class="badge bg-success">Paused</span>' : 
+                                    `<span class="set-badge">Set No: ${s.set_no}</span>`}
+                            </div>
+                            <p class="mb-1">
+                                <i class="bi bi-book me-2"></i>
+                                Questions: <strong>${s.question_count}</strong>
+                            </p>
+                            <p class="mb-3">
+                                <i class="bi bi-clock me-2"></i>
+                                Duration: ${s.duration} minutes
+                            </p>
+                            <button class="btn ${isThisSetPaused ? 'btn-success' : 'btn-primary'} w-100 fw-bold"
+                                onclick="startExam(${id}, ${s.duration}, ${s.set_no})">
+                                ${isThisSetPaused ? 'Resume Exam' : 'Start Exam'}
+                            </button>
+                        </div>
+                    </div>`;
+            });
+        })
+        .catch(() => showInvalidLink());
+}
+
+function showInvalidLink() {
+    document.getElementById("setList").innerHTML =
+        "<div class='alert alert-danger'>Invalid exam link.</div>";
+}
+
+
+
+   function startExam(id, duration, setNo) {
+    const isActive = localStorage.getItem("exam_active") === "true";
+    const activeSet = localStorage.getItem("setNo");
+    const activeExam = localStorage.getItem("examId");
+
+    // If something is active but it's NOT this set, block it.
+    if (isActive && (activeSet != setNo || activeExam != id)) {
+        alert("Another exam session is already in progress. Please finish it before starting a new one.");
+        return;
+    }
+
+    // If it's the SAME set, we just go back to the page (the exam page will handle resuming time)
+    if (!isActive) {
+        localStorage.setItem("examId", id);
+        localStorage.setItem("setNo", setNo);
+        localStorage.setItem("timeLeft", duration * 60); // Initialize time
+        localStorage.setItem("exam_active", "true");
+    }
+    
+    window.location.href = "/exam";
+}
+
+    // Load Navigation and Footer (Same as index)
+    fetch("/Nav").then(res => res.text()).then(html => { document.getElementById("navbar").innerHTML = html; });
+    fetch("/components/footer").then(res => res.text()).then(data => document.getElementById("footer").innerHTML = data);
+
+    loadSets();
+    
+    // Disable right-click
+document.getElementById("setList").addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+}, false);
+</script>
+</body>
+</html>

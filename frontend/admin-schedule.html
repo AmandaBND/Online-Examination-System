@@ -72,57 +72,8 @@ body {
     <div class="col-md-6">
       <div class="card p-4 text-dark">
         <h4 class="fw-bold mb-4">Schedule New Exam</h4>
-
-        <!-- EXAM TITLE -->
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Exam Title</label>
-          <input id="examName"
-                 type="text"
-                 class="form-control"
-                 placeholder="Enter exam title"
-                 required>
-        </div>
-
-        <!-- CATEGORY -->
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Category</label>
-          <select id="category"
-                  class="form-select"
-                  required>
-            <option value="">Select category</option>
-            <option>Computer Science</option>
-            <option>Business</option>
-            <option>Humanities</option>
-            <option>Science</option>
-            <option>Social Science</option>
-            <option>Math</option>
-          </select>
-        </div>
-
-        <!-- DIFFICULTY -->
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Difficulty</label>
-          <select id="difficulty"
-                  class="form-select"
-                  required>
-            <option value="">Select difficulty</option>
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-        </div>
-
-        <!-- FILE -->
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Question File</label>
-          <input type="file"
-                 id="pdfFile"
-                 class="form-control"
-                 accept=".docx"
-                 required>
-        </div>
-
-        <!-- QUESTION FORMAT INSTRUCTIONS -->
+        
+         <!-- QUESTION FORMAT INSTRUCTIONS -->
         <div class="alert alert-info mt-3" style="font-size: 14px;">
           <h6 class="fw-bold mb-2">
             <i class="bi bi-info-circle-fill me-1"></i>
@@ -166,6 +117,92 @@ Explanation: Culture strongly influences consumer behavior.
             Download Sample DOCX
           </a>
         </div>
+
+        <!-- EXAM TITLE -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Exam Title</label>
+          <input id="examName"
+                 type="text"
+                 class="form-control"
+                 placeholder="Enter exam title"
+                 required>
+        </div>
+
+        <!-- CATEGORY -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Category</label>
+          <select id="category"
+                  class="form-select"
+                  required>
+            <option value="">Select category</option>
+            <option>Computer Science</option>
+            <option>Business</option>
+            <option>Humanities</option>
+            <option>Science</option>
+            <option>Social Science</option>
+            <option>Math</option>
+          </select>
+        </div>
+
+         <!-- DIFFICULTY -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Difficulty</label>
+          <select id="difficulty"
+                  class="form-select"
+                  required>
+            <option value="">Select difficulty</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+
+        <!-- FILES for 5 exam sets -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Exam Set 1 - Question File</label>
+          <input type="file"
+                 id="fileSet1"
+                 class="form-control"
+                 accept=".docx"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Exam Set 2 - Question File</label>
+          <input type="file"
+                 id="fileSet2"
+                 class="form-control"
+                 accept=".docx"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Exam Set 3 - Question File</label>
+          <input type="file"
+                 id="fileSet3"
+                 class="form-control"
+                 accept=".docx"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Exam Set 4 - Question File</label>
+          <input type="file"
+                 id="fileSet4"
+                 class="form-control"
+                 accept=".docx"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Exam Set 5 - Question File</label>
+          <input type="file"
+                 id="fileSet5"
+                 class="form-control"
+                 accept=".docx"
+                 required>
+        </div>
+
         <!-- DURATION -->
         <div class="mb-4">
           <label class="form-label fw-semibold">Duration (minutes)</label>
@@ -176,6 +213,7 @@ Explanation: Culture strongly influences consumer behavior.
                  max="300"
                  required>
         </div>
+
 
         <!-- BUTTON -->
         <button class="btn btn-theme w-100 py-2" onclick="scheduleExam()">
@@ -224,9 +262,14 @@ async function scheduleExam() {
   const cat = category.value;
   const diff = difficulty.value;
   const dur = duration.value;
-  const fileInput = pdfFile;
+  const fileInput1 = fileSet1.files[0];
+  const fileInput2 = fileSet2.files[0];
+  const fileInput3 = fileSet3.files[0];
+  const fileInput4 = fileSet4.files[0];
+  const fileInput5 = fileSet5.files[0];
 
-  if (!name || !cat || !diff || !dur || !fileInput.files[0]) {
+
+  if (!name || !cat || !diff || !dur || !fileInput1 || !fileInput2 || !fileInput3 || !fileInput4 || !fileInput5) {
     alert("❌ All fields are required, including the question file.");
     return;
   }
@@ -236,7 +279,11 @@ async function scheduleExam() {
   fd.append("category", cat);
   fd.append("difficulty", diff);
   fd.append("duration", dur);
-  fd.append("file", fileInput.files[0]);
+  fd.append("fileSet1", fileInput1);
+  fd.append("fileSet2", fileInput2);
+  fd.append("fileSet3", fileInput3);
+  fd.append("fileSet4", fileInput4);
+  fd.append("fileSet5", fileInput5);
 
   try {
     const response = await fetch("/api/exams/schedule", {

@@ -107,7 +107,7 @@ body .navbar .dropdown-menu .dropdown-item {
 <div class="profile-card">
 
   <!-- AVATAR -->
-  <div class="profile-avatar" id="avatarIcon">👤</div>
+  <div class="profile-avatar" id="avatarIcon">ЁЯСд</div>
 
   <!-- USER INFO -->
   <h4 id="profileName">Guest User</h4>
@@ -118,7 +118,7 @@ body .navbar .dropdown-menu .dropdown-item {
 
   <!-- NOTICE -->
   <div class="notice" id="profileNotice">
-    ⚠️ You are currently using the system as a <strong>Guest</strong>.<br>
+    тЪая╕П You are currently using the system as a <strong>Guest</strong>.<br>
     To save exam history, track progress, and access full features,
     <strong>registration and login will be required</strong>.
   </div>
@@ -137,7 +137,7 @@ fetch("/Nav")
 const role = localStorage.getItem("role");
 
 if (role === "admin") {
-  document.getElementById("avatarIcon").textContent = "🛡️";
+  document.getElementById("avatarIcon").textContent = "ЁЯЫбя╕П";
   document.getElementById("profileName").textContent = "Admin User";
   document.getElementById("profileBadge").textContent = "Admin";
   document.getElementById("profileBadge").classList.remove("badge-guest");
@@ -147,7 +147,7 @@ if (role === "admin") {
   document.getElementById("accountType").textContent = "System Administrator";
 
   document.getElementById("profileNotice").innerHTML = `
-    🛠️ You are logged in as an <strong>Administrator</strong>.<br>
+    ЁЯЫая╕П You are logged in as an <strong>Administrator</strong>.<br>
     You have full access to exam scheduling, exam management,
     analytics, and user attempts.
   `;
@@ -183,7 +183,7 @@ fetch("/Nav")
   .then(res => res.text())
   .then(html => {
     document.getElementById("navbar").innerHTML = html;
-    applyNavbarAuth();   // ✅ IMPORTANT
+    applyNavbarAuth();   // тЬЕ IMPORTANT
   });
 
 function applyNavbarAuth() {

@@ -25,10 +25,13 @@ body {
 /* HERO */
 .hero {
   position: relative;
-  background: url("assets/bg_online_exam") no-repeat right center;
+  background: url("assets/bg_online_exam.png") no-repeat right center;
   background-size: cover;
   background-color: #f4f8ff;
   padding: 70px 60px;
+  height: 90vh;
+  display: flex;
+  align-items: center;
 }
 
 .hero::before {
@@ -270,17 +273,23 @@ function loadExams() {
             <div class="card exam-card p-3">
               <h5 class="fw-bold">${e.exam_name}</h5>
               <p class="text-muted small">
-                ${e.category} • ${e.difficulty}
+               Category:  ${e.category}
               </p>
+              <p class="text-muted small">
+                Difficulty:  ${e.difficulty}
+              </p>
+              
+              
               <p class="mb-1">
              📘 Questions: <strong>${e.question_count}</strong>
               </p>
               <p>
                 ⏱ Duration: ${e.duration} minutes
               </p>
-              <button class="btn btn-primary w-100"
-                onclick="startExam(${e.exam_id}, ${e.duration})">
-                Start Exam
+              
+              <button class="btn btn-primary w-100" 
+               onclick="viewExamSets(${e.exam_id})">
+                View Exam
               </button>
             </div>
           </div>`;
@@ -316,6 +325,9 @@ function startExam(id, duration) {
   localStorage.setItem("examId", id);
   localStorage.setItem("examTime", duration * 60);
   window.location.href = "/exam";
+}
+function viewExamSets(id) {
+  window.location.href = `/exam_sets.html?examId=${id}`;
 }
 
 loadExams();
